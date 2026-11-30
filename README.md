@@ -57,24 +57,26 @@ caches (4 KiB L1s, 16 KiB L2, 4 x 32 KiB L3) so that they run quickly.
 | `primes` | parallel sieve: pi(30000) = 3245 | pending ² | |
 | `matmul` | 32x32 matrix multiply; checksum equals the golden model's | PASS | |
 | `mandel` | Mandelbrot render; image checksum equals the golden model's | PASS | pending ² |
-| `bench` | throughput: 1 thread, 2 threads on one core, all threads | PASS | pending ² |
+| `bench` | throughput: 1 thread, 2 threads on one core, all threads | PASS | PASS (21x throughput) |
 
 ¹ On the revision just before the line-wide store buffer: all 48 threads
 printed and met at the barrier in 87,384 cycles (chip IPC 4.07).
 ² Full-chip simulations take hours in Icarus Verilog; results are added as
 they finish. The golden model already passes `primes` with the same program.
 
-**Performance** (`bench`, cycles for the same kernel per thread):
+**Performance** (`bench`: every thread runs the same kernel; cycles until
+all of them are done):
 
-| Threads | Cycles | Throughput vs 1 thread |
-|---|---|---|
-| 1 thread | 8,577 | 1.00x (about 0.56 instructions per cycle) |
-| 2 threads on 1 core | 13,606 | 1.26x |
-| 4 threads on 2 cores | 13,666 | 2.51x |
+| Chip | 1 thread | 2 threads on 1 core | all threads |
+|---|---|---|---|
+| **24 cores** | 9,709 cycles | 13,598 cycles, **1.42x** | **48 threads: 22,199 cycles, 20.99x** |
+| 2 cores | 8,577 cycles | 13,606 cycles, 1.26x | 4 threads: 13,666 cycles, 2.51x |
 
-The second thread on a core adds 26% here because both threads share one
-multiply/divide unit and this kernel multiplies every iteration; on code that
-waits for memory, the second thread hides much more.
+On the full chip, 48 threads do 21 times the work of one thread in 2.3 times
+the time (chip IPC 4.75 for the whole run). A single thread reaches about
+0.5-0.6 instructions per cycle on this kernel. The second thread on a core
+helps less here than on memory-bound code because both threads share one
+multiply/divide unit and this kernel multiplies every iteration.
 
 **Synthesis** (Yosys, [synth/](synth/)):
 
