@@ -1,0 +1,10 @@
+# Rigel-1: list the memory arrays of each cache at product size.
+read_verilog -DSYNTHESIS -I rtl rtl/rigel_l1i.v rtl/rigel_l1d.v rtl/rigel_l2.v rtl/rigel_l3_slice.v
+chparam -set SETS 256 -set WAYS 4 rigel_l1i
+chparam -set SETS 256 -set WAYS 4 -set NSLICE 8 rigel_l1d
+chparam -set SETS 4096 -set WAYS 8 -set NSLICE 8 rigel_l2
+chparam -set SETS 131072 -set WAYS 12 -set NSLICE 8 -set NCORE 24 rigel_l3_slice
+proc
+memory_collect
+select -set mems t:$mem_v2
+tee -o build/product_mems.txt dump @mems

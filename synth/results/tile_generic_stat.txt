@@ -1,0 +1,42 @@
+
+16. Printing statistics.
+
+=== rigel_tile ===
+
+        +----------Local Count, excluding submodules.
+        | 
+    80548 wires
+   117612 wire bits
+      576 public wires
+    25358 public wire bits
+       22 ports
+     1619 port bits
+    89766 cells
+     5245   $_ANDNOT_
+    25403   $_AND_
+      523   $_DFFE_PN_
+     2077   $_DFFE_PP_
+      255   $_DFF_P_
+    11499   $_MUX_
+    24045   $_NAND_
+     1381   $_NOR_
+      493   $_NOT_
+     2498   $_ORNOT_
+     3481   $_OR_
+       40   $_SDFFCE_PN0N_
+        9   $_SDFFCE_PN0P_
+        9   $_SDFFCE_PN1N_
+        3   $_SDFFCE_PN1P_
+       66   $_SDFFCE_PP0N_
+       32   $_SDFFCE_PP0P_
+        3   $_SDFFCE_PP1N_
+       16   $_SDFFE_PP0N_
+      296   $_SDFFE_PP0P_
+        3   $_SDFFE_PP1P_
+      349   $_SDFF_PP0_
+        1   $_SDFF_PP1_
+     3006   $_XNOR_
+     8997   $_XOR_
+       28   $mem_v2
+        8   $scopeinfo
+

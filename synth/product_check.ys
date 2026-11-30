@@ -1,0 +1,9 @@
+# Rigel-1 product configuration: elaborate the full chip with the real
+# cache sizes (24 cores, L1I/L1D 64 KiB, L2 2 MiB per core, L3 8 x 96 MiB)
+# and report every memory. Proves the RTL builds at product scale.
+read_verilog -DSYNTHESIS -I rtl rtl/rigel_rr_arb.v rtl/rigel_mdu.v rtl/rigel_l1i.v rtl/rigel_l1d.v rtl/rigel_sb.v rtl/rigel_core.v rtl/rigel_l2.v rtl/rigel_tile.v rtl/rigel_noc.v rtl/rigel_l3_slice.v rtl/rigel_mem_arb.v rtl/rigel_io.v rtl/rigel_soc.v
+hierarchy -check -top rigel_soc -chparam NCORE 24 -chparam L1I_SETS 256 -chparam L1I_WAYS 4 -chparam L1D_SETS 256 -chparam L1D_WAYS 4 -chparam L2_SETS 4096 -chparam L2_WAYS 8 -chparam NSLICE 8 -chparam L3_SETS 131072 -chparam L3_WAYS 12 -chparam DRAM_SIZE 64'h0000001000000000
+proc
+opt_clean
+memory_collect
+tee -o build/product_check.txt stat

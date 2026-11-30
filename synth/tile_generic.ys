@@ -1,0 +1,12 @@
+# Rigel-1: synthesize one core tile (core + 2 threads + L1I + L1D + L2) to
+# generic gates. Cache/register arrays stay as memory macros ($mem) so the
+# logic count is not inflated by SRAM bits.
+read_verilog -DSYNTHESIS -I rtl rtl/rigel_rr_arb.v rtl/rigel_mdu.v rtl/rigel_l1i.v rtl/rigel_l1d.v rtl/rigel_sb.v rtl/rigel_core.v rtl/rigel_l2.v rtl/rigel_tile.v
+hierarchy -check -top rigel_tile
+synth -top rigel_tile -flatten -run :fine
+opt -fast
+techmap
+opt -fast
+abc -g AND,NAND,OR,NOR,XOR,XNOR,ANDNOT,ORNOT,MUX
+opt_clean
+tee -o build/synth_tile_generic.txt stat

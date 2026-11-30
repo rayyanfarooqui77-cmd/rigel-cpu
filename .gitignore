@@ -1,0 +1,10 @@
+# simulation / build outputs
+build/
+*.vvp
+*.vcd
+*.fst
+__pycache__/
+*.pyc
+.zig-cache/
+zig-cache/
+.claude/

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 860" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="1100" height="860" fill="#0b1120"/>
+  <text x="430" y="40" fill="#f8fafc" font-size="24" font-weight="700" text-anchor="middle">Rigel-1 package concept (top view, to scale)</text>
+  <text x="430" y="64" fill="#94a3b8" font-size="14" text-anchor="middle">58 x 58 mm LGA package · chiplets on a silicon interposer · 1 mm = 12.6 px</text>
+
+  <!-- substrate 58 mm = 730 px -->
+  <rect x="65" y="90" width="730" height="730" rx="22" fill="#0f3d2e" stroke="#22c55e" stroke-width="2"/>
+  <text x="80" y="112" fill="#86efac" font-size="13">organic substrate 58 x 58 mm, ~3,600 LGA contacts underneath</text>
+
+  <!-- interposer 40 x 34 mm = 504 x 428 px, centered at (430, 455) -->
+  <rect x="178" y="241" width="504" height="428" rx="10" fill="#1f2937" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="190" y="261" fill="#d1d5db" font-size="12">silicon interposer 40 x 34 mm</text>
+
+  <!-- compute die 15 x 11 mm = 189 x 139 px centered -->
+  <rect x="336" y="386" width="189" height="139" rx="4" fill="#1e3a5f" stroke="#38bdf8" stroke-width="2"/>
+  <!-- 24 cores: 6 x 4 grid inside the die -->
+  <g fill="#0ea5e9" opacity="0.9">
+    <rect x="346" y="396" width="24" height="22"/><rect x="374" y="396" width="24" height="22"/><rect x="402" y="396" width="24" height="22"/>
+    <rect x="435" y="396" width="24" height="22"/><rect x="463" y="396" width="24" height="22"/><rect x="491" y="396" width="24" height="22"/>
+    <rect x="346" y="422" width="24" height="22"/><rect x="374" y="422" width="24" height="22"/><rect x="402" y="422" width="24" height="22"/>
+    <rect x="435" y="422" width="24" height="22"/><rect x="463" y="422" width="24" height="22"/><rect x="491" y="422" width="24" height="22"/>
+    <rect x="346" y="467" width="24" height="22"/><rect x="374" y="467" width="24" height="22"/><rect x="402" y="467" width="24" height="22"/>
+    <rect x="435" y="467" width="24" height="22"/><rect x="463" y="467" width="24" height="22"/><rect x="491" y="467" width="24" height="22"/>
+    <rect x="346" y="493" width="24" height="22"/><rect x="374" y="493" width="24" height="22"/><rect x="402" y="493" width="24" height="22"/>
+    <rect x="435" y="493" width="24" height="22"/><rect x="463" y="493" width="24" height="22"/><rect x="491" y="493" width="24" height="22"/>
+  </g>
+  <rect x="346" y="448" width="169" height="15" fill="#7c3aed"/>
+  <text x="430" y="459" fill="#ede9fe" font-size="9.5" text-anchor="middle">NoC spine</text>
+  <text x="430" y="381" fill="#7dd3fc" font-size="12" font-weight="700" text-anchor="middle">compute die 15 x 11 mm</text>
+
+  <!-- 8 L3 chiplets, 7.5 x 6.5 mm = 95 x 82 px: 4 above, 4 below -->
+  <g fill="#14532d" stroke="#4ade80" stroke-width="1.5">
+    <rect x="221" y="285" width="95" height="82" rx="4"/><rect x="326" y="285" width="95" height="82" rx="4"/>
+    <rect x="440" y="285" width="95" height="82" rx="4"/><rect x="545" y="285" width="95" height="82" rx="4"/>
+    <rect x="221" y="545" width="95" height="82" rx="4"/><rect x="326" y="545" width="95" height="82" rx="4"/>
+    <rect x="440" y="545" width="95" height="82" rx="4"/><rect x="545" y="545" width="95" height="82" rx="4"/>
+  </g>
+  <g fill="#dcfce7" font-size="12" font-weight="600" text-anchor="middle">
+    <text x="268" y="322">L3 slice 0</text><text x="373" y="322">L3 slice 1</text><text x="487" y="322">L3 slice 2</text><text x="592" y="322">L3 slice 3</text>
+    <text x="268" y="582">L3 slice 4</text><text x="373" y="582">L3 slice 5</text><text x="487" y="582">L3 slice 6</text><text x="592" y="582">L3 slice 7</text>
+  </g>
+  <g fill="#86efac" font-size="11" text-anchor="middle">
+    <text x="268" y="340">96 MiB SRAM</text><text x="373" y="340">96 MiB SRAM</text><text x="487" y="340">96 MiB SRAM</text><text x="592" y="340">96 MiB SRAM</text>
+    <text x="268" y="600">96 MiB SRAM</text><text x="373" y="600">96 MiB SRAM</text><text x="487" y="600">96 MiB SRAM</text><text x="592" y="600">96 MiB SRAM</text>
+  </g>
+
+  <!-- DDR5 and PCIe PHY areas on the interposer edges -->
+  <rect x="198" y="386" width="120" height="139" rx="4" fill="#7c2d12" stroke="#fb923c" stroke-width="1.5"/>
+  <text x="258" y="448" fill="#ffedd5" font-size="12" font-weight="700" text-anchor="middle">IO die</text>
+  <text x="258" y="466" fill="#fdba74" font-size="11" text-anchor="middle">4 x DDR5</text>
+  <text x="258" y="481" fill="#fdba74" font-size="11" text-anchor="middle">controllers</text>
+  <rect x="543" y="386" width="120" height="139" rx="4" fill="#713f12" stroke="#facc15" stroke-width="1.5"/>
+  <text x="603" y="448" fill="#fef9c3" font-size="12" font-weight="700" text-anchor="middle">IO die</text>
+  <text x="603" y="466" fill="#fde047" font-size="11" text-anchor="middle">PCIe 5.0 x32</text>
+  <text x="603" y="481" fill="#fde047" font-size="11" text-anchor="middle">USB, clocks</text>
+
+  <!-- heat spreader outline -->
+  <rect x="140" y="200" width="580" height="510" rx="18" fill="none" stroke="#e5e7eb" stroke-width="1.5" stroke-dasharray="8 6"/>
+  <text x="430" y="730" fill="#cbd5e1" font-size="12" text-anchor="middle">dashed: integrated heat spreader footprint (46 x 40 mm)</text>
+
+  <!-- side legend -->
+  <g font-size="13" fill="#e2e8f0">
+    <text x="820" y="120" font-size="16" font-weight="700" fill="#f8fafc">Silicon budget</text>
+    <text x="820" y="148">Compute die</text><text x="1080" y="148" text-anchor="end">165 mm²</text>
+    <text x="820" y="170" fill="#94a3b8" font-size="12">24 cores, 48 MiB L2, NoC</text>
+    <text x="820" y="196">8 L3 chiplets</text><text x="1080" y="196" text-anchor="end">8 x 49 mm²</text>
+    <text x="820" y="218" fill="#94a3b8" font-size="12">768 MiB SRAM total</text>
+    <text x="820" y="244">2 IO dies</text><text x="1080" y="244" text-anchor="end">2 x 105 mm²</text>
+    <text x="820" y="270" font-weight="700">Total</text><text x="1080" y="270" text-anchor="end" font-weight="700">~770 mm²</text>
+
+    <text x="820" y="320" font-size="16" font-weight="700" fill="#f8fafc">Why this shape?</text>
+    <text x="820" y="346" fill="#cbd5e1" font-size="12">Dies are rectangles because</text>
+    <text x="820" y="364" fill="#cbd5e1" font-size="12">wafers are cut with straight</text>
+    <text x="820" y="382" fill="#cbd5e1" font-size="12">saw lines. A square package</text>
+    <text x="820" y="400" fill="#cbd5e1" font-size="12">spreads heat and pins evenly.</text>
+    <text x="820" y="418" fill="#cbd5e1" font-size="12">The motherboard around the</text>
+    <text x="820" y="436" fill="#cbd5e1" font-size="12">socket can be any shape.</text>
+
+    <text x="820" y="486" font-size="16" font-weight="700" fill="#f8fafc">Targets (estimates)</text>
+    <text x="820" y="512" fill="#cbd5e1" font-size="12">Turbo 7.0 GHz (1-2 cores)</text>
+    <text x="820" y="530" fill="#cbd5e1" font-size="12">All-core 5.0 GHz</text>
+    <text x="820" y="548" fill="#cbd5e1" font-size="12">TDP 170 W, peak 230 W</text>
+    <text x="820" y="566" fill="#cbd5e1" font-size="12">2 nm-class compute die</text>
+    <text x="820" y="584" fill="#cbd5e1" font-size="12">SRAM-optimised cache dies</text>
+    <text x="820" y="620" fill="#64748b" font-size="11">Not a fabricated part: numbers</text>
+    <text x="820" y="636" fill="#64748b" font-size="11">are design targets, see SPEC.md</text>
+  </g>
+</svg>
