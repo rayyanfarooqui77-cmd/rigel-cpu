@@ -1,0 +1,24 @@
+
+21. Printing statistics.
+
+=== rigel_fpga_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+   114511 wires
+   259545 wire bits
+   114511 public wires
+   259545 public wire bits
+        4 ports
+       11 port bits
+   155331 cells
+      147   $scopeinfo
+     2242   CCU2C
+      173   DP16KD
+     1692   L6MUX21
+   102386   LUT4
+       32   MULT18X18D
+    17193   PFUMX
+     3456   TRELLIS_DPR16X4
+    28010   TRELLIS_FF
+

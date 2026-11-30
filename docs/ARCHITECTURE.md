@@ -15,6 +15,7 @@ product numbers (clock, cache sizes, package) see [SPEC.md](SPEC.md).
 | L3 slice | `rigel_l3_slice.v` | 4 (sim) / 8 (product) | shared, write-back, coherence point, atomics |
 | Memory arbiter | `rigel_mem_arb.v` | 1 | L3 slices to the external memory port |
 | IO | `rigel_io.v` | 1 | CLINT (timer + software interrupts), console, exit, chip info |
+| RAM | `rigel_ram.v` | many | the storage primitive behind every cache array |
 
 Every core is a `rigel_tile` (core + its L2). `rigel_soc` instantiates the
 tiles, the NoC, the L3 slices, the memory arbiter and the IO block. Every
@@ -89,11 +90,34 @@ sleeps until it is free.
 | L2 (per core) | 16 KiB, 4-way | 2 MiB, 8-way | write-through, unified |
 | L3 (shared) | 4 x 32 KiB | 8 x 96 MiB, 12-way | write-back, write-allocate, coherence point |
 
-All lines are 64 bytes. Replacement is FIFO per set (any way count works,
-which the 12-way L3 needs). After reset every cache clears itself with a
-sweep of one set per cycle (131,072 cycles for a 96 MiB product L3 slice);
-cores start fetching once their L1s are ready, and the L2/L3 accept
-requests once their sweep is done.
+All lines are 64 bytes. Replacement uses one round-robin pointer per cache
+(any way count works, which the 12-way L3 needs). After reset every cache
+clears itself with a sweep of one set per cycle (131,072 cycles for a
+96 MiB product L3 slice); cores start fetching once their L1s are ready,
+and the L2/L3 accept requests once their sweep is done.
+
+### Storage (Rigel-1.1)
+
+All arrays are built from two primitives:
+
+* `rigel_ram.v`: one write port with byte enables and one **synchronous**
+  read port. FPGA tools turn it into block RAM; ASIC flows into an SRAM macro.
+* `rigel_lutram.v`: one write port with byte enables and several
+  **same-cycle** read ports. FPGA tools build it from distributed LUT RAM (one
+  copy per read port); ASIC flows use a register-file macro.
+
+| Block | Data | Tags | Valid bits |
+|---|---|---|---|
+| L1I | per way, 16 `rigel_ram` banks of one 32-bit word | per way, `rigel_lutram` (lookup + fill ports) | flip-flops |
+| L1D | per way, 8 `rigel_ram` banks of one 64-bit dword, byte enables | per way, `rigel_lutram` (lookup, fill, store-ack and one port per invalidation) | flip-flops |
+| L2 | per way, one 512-bit `rigel_ram` line, 64 byte enables | per way, `rigel_lutram` (lookup, response and invalidation ports) | flip-flops |
+| L3 slice | per way, one 512-bit `rigel_ram` line | per way, `rigel_ram` of {valid, dirty, tag} | (in the tag RAM) |
+| Store buffer | `rigel_lutram`, 4 line entries, byte enables (merge = masked write) | line address and byte mask in flip-flops | |
+
+Banking keeps every fill and every store-ack update a single-cycle write,
+so the pipeline timing is the same as in Rigel-1. Valid bits stay in
+flip-flops because several events clear them in the same cycle (sweep,
+invalidations, poisoned acks).
 
 ### Store path
 
@@ -147,9 +171,6 @@ These are deliberate simplifications that the next generation addresses:
   each thread drains about one store-buffer line per L3 round trip.
   Scattered stores (one per line) are therefore slow. Gen 2 moves to
   write-back L1/L2 with a directory (MESI).
-* Cache arrays are written for clarity and simulation, with several ports
-  per array; mapping them onto FPGA block RAM needs a per-way / per-bank
-  organisation (planned for Rigel-1.1).
 * Invalidations are broadcast to every core. That scales to the 8-slice
   product configuration, but Gen 2 adds a snoop filter / directory.
 * No MMU, no S/U modes, no floating point, no compressed instructions, so

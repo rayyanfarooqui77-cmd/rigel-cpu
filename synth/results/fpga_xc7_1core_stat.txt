@@ -1,0 +1,531 @@
+
+21. Printing statistics.
+
+=== $paramod$0826afe3ba34ef312d5ac65ac5f910f30e443519\rigel_tile ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       34 wires
+     2660 wire bits
+       34 public wires
+     2660 public wire bits
+       22 ports
+     1514 port bits
+        2 submodules
+        1   $paramod$6bddd9aff7f0ccd71873444e1c09f09d83b76d46\rigel_core
+        1   $paramod$d72ae3b659ac032f1614c182ce27d5f954249616\rigel_l2
+
+=== $paramod$0c948b1eb7ecaa336ccc01d0d6f7baf49100c26b\rigel_ram ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       88 wires
+     1233 wire bits
+        8 public wires
+     1105 public wire bits
+        8 ports
+     1105 port bits
+       72 cells
+       64   LUT2
+        8   RAMB36E1
+
+=== $paramod$0df7a4f5ae5479048543a5b5bfb0b3870e6f1cba\rigel_lutram ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      145 wires
+      440 wire bits
+        7 public wires
+      139 public wire bits
+        7 ports
+      139 port bits
+      138 cells
+        3   LUT2
+       81   LUT3
+       54   RAM64M
+
+=== $paramod$1d85c3c0885d23c278898b6a2a68ef25c51a3f51\rigel_l1d ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1329 wires
+     5976 wire bits
+       99 public wires
+     2957 public wire bits
+       16 ports
+     1308 port bits
+     2057 cells
+        2   CARRY4
+      237   FDRE
+        2   INV
+      151   LUT2
+      662   LUT3
+       93   LUT4
+      182   LUT5
+      728   LUT6
+       18 submodules
+       16   $paramod$40ab25aac5f1f44fc7f19e7a212425bfc20048c0\rigel_ram
+        2   $paramod$e3e39838fb9a489182cf762c145041d8b4e68055\rigel_lutram
+
+=== $paramod$1f6212c5e3923e88acc27cdcf4532c5bb9d9789f\rigel_lutram ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       30 wires
+      128 wire bits
+        7 public wires
+      105 public wire bits
+        7 ports
+      105 port bits
+       11 cells
+        1   LUT2
+       10   RAM32M
+
+=== $paramod$26c73182adf209a4f9d90ad2d3ee2807aba53bde\rigel_uart_tx ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      250 wires
+      440 wire bits
+       13 public wires
+       85 public wire bits
+        7 ports
+       14 port bits
+      195 cells
+       16   CARRY4
+       77   FDRE
+        2   FDSE
+       14   INV
+       25   LUT2
+       21   LUT3
+       10   LUT4
+        6   LUT5
+       12   LUT6
+       12   RAM64M
+
+=== $paramod$282c01f7f0dfa75f474765df7f5aa19a2fb21ffb\rigel_sb ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      741 wires
+     5626 wire bits
+       49 public wires
+     2838 public wire bits
+       26 ports
+     1396 port bits
+     1767 cells
+        1   CARRY4
+      417   FDRE
+        4   INV
+       67   LUT2
+      187   LUT3
+      202   LUT4
+      430   LUT5
+      456   LUT6
+        3   MUXF7
+        1 submodules
+        1   $paramod$b41ffc039a69ac7ebde9e0d2ce3d052cbcd93d81\rigel_lutram
+
+=== $paramod$2a291ad3207aa4a5547d04206f0af7de90ed643e\rigel_ram ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       13 wires
+     1081 wire bits
+        8 public wires
+     1044 public wire bits
+        8 ports
+     1044 port bits
+       16 cells
+        1   LUT2
+       15   RAMB18E1
+
+=== $paramod$2b0f00fe9f061131cec2c3c980b6d8a64d6953d4\rigel_io ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      799 wires
+     1807 wire bits
+       29 public wires
+      567 public wire bits
+       23 ports
+      395 port bits
+      952 cells
+       35   CARRY4
+      271   FDRE
+      128   FDSE
+       16   INV
+       86   LUT2
+      171   LUT3
+       47   LUT4
+      141   LUT5
+       57   LUT6
+
+=== $paramod$40ab25aac5f1f44fc7f19e7a212425bfc20048c0\rigel_ram ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      144 wires
+      285 wire bits
+        8 public wires
+      149 public wire bits
+        8 ports
+      149 port bits
+       88 cells
+       64   FDRE
+        8   LUT2
+       16   RAM32M
+
+=== $paramod$43f1deb6c82d9d845a461c2f635239ca3cbf3e0d\rigel_l1i ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      589 wires
+     3828 wire bits
+       96 public wires
+     2227 public wire bits
+       17 ports
+      817 port bits
+     1039 cells
+       18   CARRY4
+      300   FDRE
+        3   INV
+       13   LUT2
+       66   LUT3
+       56   LUT4
+      178   LUT5
+      405   LUT6
+       34 submodules
+        2   $paramod$1f6212c5e3923e88acc27cdcf4532c5bb9d9789f\rigel_lutram
+       32   $paramod$d2c2a3ba887459f37d5146ed4571a68a8b57d688\rigel_ram
+
+=== $paramod$535ef7d2f64ade096b4cad7e5bfa66f09171e885\rigel_rr_arb ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        7 wires
+        7 wire bits
+        7 public wires
+        7 public wire bits
+        7 ports
+        7 port bits
+
+=== $paramod$6bddd9aff7f0ccd71873444e1c09f09d83b76d46\rigel_core ===
+
+        +----------Local Count, excluding submodules.
+        | 
+    12904 wires
+    39539 wire bits
+      232 public wires
+     9481 public wire bits
+       21 ports
+     1391 port bits
+    21951 cells
+      237   CARRY4
+     6298   FDRE
+        8   FDSE
+        9   INV
+      852   LUT2
+     2088   LUT3
+     2552   LUT4
+     3481   LUT5
+     6414   LUT6
+        8   MUXF7
+        4   MUXF8
+        6 submodules
+        1   $paramod$1d85c3c0885d23c278898b6a2a68ef25c51a3f51\rigel_l1d
+        2   $paramod$282c01f7f0dfa75f474765df7f5aa19a2fb21ffb\rigel_sb
+        1   $paramod$43f1deb6c82d9d845a461c2f635239ca3cbf3e0d\rigel_l1i
+        1   $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
+        1   rigel_mdu
+
+=== $paramod$6f10d22656ac52e7178834c086165484345e730e\rigel_noc ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      200 wires
+     3493 wire bits
+       58 public wires
+     3206 public wire bits
+       43 ports
+     2543 port bits
+      838 cells
+      550   FDRE
+        1   INV
+        1   LUT2
+       74   LUT3
+       68   LUT4
+      144   LUT6
+        2 submodules
+        2   $paramod$535ef7d2f64ade096b4cad7e5bfa66f09171e885\rigel_rr_arb
+
+=== $paramod$9b7e1364c77d7a45ca9ce642f11d483d3edd89ef\rigel_l3_slice ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     2903 wires
+    11313 wire bits
+       61 public wires
+     4918 public wire bits
+       28 ports
+     2372 port bits
+     5124 cells
+       72   CARRY4
+     2013   FDRE
+        8   INV
+      396   LUT2
+      558   LUT3
+      314   LUT4
+     1131   LUT5
+      585   LUT6
+       46   MUXF7
+        1   MUXF8
+        4 submodules
+        2   $paramod$2a291ad3207aa4a5547d04206f0af7de90ed643e\rigel_ram
+        2   $paramod$a782462bf4cb17332bbaf6db8918259097c0461d\rigel_ram
+
+=== $paramod$a527fedfa7027e31a8df286539740e8b4003124e\rigel_soc ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       75 wires
+     5273 wire bits
+       75 public wires
+     5273 public wire bits
+       20 ports
+     1346 port bits
+        5 submodules
+        1   $paramod$0826afe3ba34ef312d5ac65ac5f910f30e443519\rigel_tile
+        1   $paramod$2b0f00fe9f061131cec2c3c980b6d8a64d6953d4\rigel_io
+        1   $paramod$6f10d22656ac52e7178834c086165484345e730e\rigel_noc
+        1   $paramod$9b7e1364c77d7a45ca9ce642f11d483d3edd89ef\rigel_l3_slice
+        1   $paramod$cc650cb393a49d9edfedcd891cdfcc812d734e44\rigel_mem_arb
+
+=== $paramod$a782462bf4cb17332bbaf6db8918259097c0461d\rigel_ram ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       11 wires
+       95 wire bits
+        8 public wires
+       76 public wire bits
+        8 ports
+       76 port bits
+        2 cells
+        1   LUT2
+        1   RAMB18E1
+
+=== $paramod$b41ffc039a69ac7ebde9e0d2ce3d052cbcd93d81\rigel_lutram ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1095 wires
+     2696 wire bits
+        7 public wires
+     1608 public wire bits
+        7 ports
+     1608 port bits
+      320 cells
+       64   LUT2
+      256   RAM32M
+
+=== $paramod$cc650cb393a49d9edfedcd891cdfcc812d734e44\rigel_mem_arb ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       21 wires
+     2131 wire bits
+       21 public wires
+     2131 public wire bits
+       18 ports
+     2128 port bits
+        2 cells
+        2   LUT2
+        1 submodules
+        1   $paramod$535ef7d2f64ade096b4cad7e5bfa66f09171e885\rigel_rr_arb
+
+=== $paramod$d2c2a3ba887459f37d5146ed4571a68a8b57d688\rigel_ram ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       57 wires
+      127 wire bits
+        8 public wires
+       78 public wire bits
+        8 ports
+       78 port bits
+       39 cells
+       32   FDRE
+        1   LUT2
+        6   RAM32M
+
+=== $paramod$d72ae3b659ac032f1614c182ce27d5f954249616\rigel_l2 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     2551 wires
+     8306 wire bits
+      305 public wires
+     4659 public wire bits
+       29 ports
+     2452 port bits
+     3952 cells
+       34   CARRY4
+     1603   FDRE
+        4   INV
+      112   LUT2
+      542   LUT3
+      120   LUT4
+      284   LUT5
+     1250   LUT6
+        3   MUXF7
+        4 submodules
+        2   $paramod$0c948b1eb7ecaa336ccc01d0d6f7baf49100c26b\rigel_ram
+        2   $paramod$0df7a4f5ae5479048543a5b5bfb0b3870e6f1cba\rigel_lutram
+
+=== $paramod$e3e39838fb9a489182cf762c145041d8b4e68055\rigel_lutram ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       52 wires
+      218 wire bits
+        7 public wires
+      173 public wire bits
+        7 ports
+      173 port bits
+       21 cells
+        1   LUT2
+       20   RAM32M
+
+=== $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       71 wires
+      169 wire bits
+        8 public wires
+       22 public wire bits
+        7 ports
+       19 port bits
+       72 cells
+        5   CARRY4
+        3   FDRE
+        1   INV
+       20   LUT2
+       12   LUT3
+        7   LUT4
+       14   LUT5
+       10   LUT6
+
+=== rigel_fpga_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1100 wires
+     8021 wire bits
+       33 public wires
+     1875 public wire bits
+        4 ports
+       11 port bits
+     2037 cells
+        1   BUFG
+       15   CARRY4
+     1086   FDRE
+        2   IBUF
+       12   INV
+       74   LUT2
+      135   LUT3
+       17   LUT4
+      461   LUT5
+      192   LUT6
+        9   OBUF
+       32   RAMB36E1
+        1   SRL16E
+        2 submodules
+        1   $paramod$26c73182adf209a4f9d90ad2d3ee2807aba53bde\rigel_uart_tx
+        1   $paramod$a527fedfa7027e31a8df286539740e8b4003124e\rigel_soc
+
+=== rigel_mdu ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     2898 wires
+     6100 wire bits
+       31 public wires
+      811 public wire bits
+       14 ports
+      213 port bits
+     1840 cells
+      150   CARRY4
+       16   DSP48E1
+      477   FDRE
+      194   INV
+      319   LUT2
+      210   LUT3
+      120   LUT4
+      229   LUT5
+      125   LUT6
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+    47409 rigel_fpga_top
+      195 $paramod$26c73182adf209a4f9d90ad2d3ee2807aba53bde\rigel_uart_tx
+    21951     $paramod$6bddd9aff7f0ccd71873444e1c09f09d83b76d46\rigel_core
+     2057       $paramod$1d85c3c0885d23c278898b6a2a68ef25c51a3f51\rigel_l1d
+       88         $paramod$40ab25aac5f1f44fc7f19e7a212425bfc20048c0\rigel_ram
+       21         $paramod$e3e39838fb9a489182cf762c145041d8b4e68055\rigel_lutram
+     1767       $paramod$282c01f7f0dfa75f474765df7f5aa19a2fb21ffb\rigel_sb
+      320         $paramod$b41ffc039a69ac7ebde9e0d2ce3d052cbcd93d81\rigel_lutram
+     1039       $paramod$43f1deb6c82d9d845a461c2f635239ca3cbf3e0d\rigel_l1i
+       11         $paramod$1f6212c5e3923e88acc27cdcf4532c5bb9d9789f\rigel_lutram
+       39         $paramod$d2c2a3ba887459f37d5146ed4571a68a8b57d688\rigel_ram
+       72       $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
+     1840       rigel_mdu
+     3952     $paramod$d72ae3b659ac032f1614c182ce27d5f954249616\rigel_l2
+       72       $paramod$0c948b1eb7ecaa336ccc01d0d6f7baf49100c26b\rigel_ram
+      138       $paramod$0df7a4f5ae5479048543a5b5bfb0b3870e6f1cba\rigel_lutram
+      952   $paramod$2b0f00fe9f061131cec2c3c980b6d8a64d6953d4\rigel_io
+      838   $paramod$6f10d22656ac52e7178834c086165484345e730e\rigel_noc
+     5124   $paramod$9b7e1364c77d7a45ca9ce642f11d483d3edd89ef\rigel_l3_slice
+       16     $paramod$2a291ad3207aa4a5547d04206f0af7de90ed643e\rigel_ram
+        2     $paramod$a782462bf4cb17332bbaf6db8918259097c0461d\rigel_ram
+        2   $paramod$cc650cb393a49d9edfedcd891cdfcc812d734e44\rigel_mem_arb
+
+        +----------Count including submodules.
+        | 
+    34223 wires
+   130735 wire bits
+     1702 public wires
+    59949 public wire bits
+      830 ports
+    32716 port bits
+        - memories
+        - memory bits
+        - processes
+    47409 cells
+        1   BUFG
+      586   CARRY4
+       16   DSP48E1
+    15797   FDRE
+      138   FDSE
+        2   IBUF
+      272   INV
+     2615   LUT2
+     5075   LUT3
+     3808   LUT4
+     6967   LUT5
+    10834   LUT6
+       63   MUXF7
+        5   MUXF8
+        9   OBUF
+     1020   RAM32M
+      120   RAM64M
+       32   RAMB18E1
+       48   RAMB36E1
+        1   SRL16E
+        2 submodules
+        1   $paramod$26c73182adf209a4f9d90ad2d3ee2807aba53bde\rigel_uart_tx
+        1   $paramod$a527fedfa7027e31a8df286539740e8b4003124e\rigel_soc
+

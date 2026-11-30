@@ -88,7 +88,7 @@ module tb_rigel;
         .mem_req_wdata(mem_req_wdata), .mem_req_id(mem_req_id),
         .mem_resp_valid(mem_resp_valid), .mem_resp_id(mem_resp_id),
         .mem_resp_data(mem_resp_data),
-        .con_valid(con_valid), .con_data(con_data),
+        .con_valid(con_valid), .con_data(con_data), .con_ready(1'b1),
         .exit_valid(exit_valid), .exit_code(exit_code),
         .sig_valid(sig_valid), .sig_data(sig_data),
         .dbg_instret(dbg_instret), .dbg_wait(dbg_wait)

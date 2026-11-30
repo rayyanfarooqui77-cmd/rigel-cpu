@@ -111,15 +111,17 @@ cores inside a 230 W peak budget.
 | Core | 5-stage in-order, 2 threads | 12-14 stage dual-issue in-order, 2 threads, branch predictor (gshare + BTB + RAS) | 4-wide out-of-order, 2 threads |
 | Caches | write-through L1/L2, broadcast invalidation, line write-combining store buffer | write-back L1/L2, directory MESI, non-blocking caches | larger L1, prefetchers |
 | Clock | 2.5-3.5 GHz class | 5-6 GHz class | 7 GHz turbo target |
-| Prototype | simulation + synthesis | FPGA board (2-4 cores) | chiplet ASIC |
+| Prototype | simulation + synthesis; **Rigel-1.1: FPGA board build** | FPGA board (4+ cores, DDR) | chiplet ASIC |
 
 ## 7. How a Rigel could become real hardware
 
 1. **Simulation and synthesis** (done for Gen 1): the logic is proven
    against a golden model and maps to gates.
-2. **FPGA prototype**: a 2-4 core build on an FPGA board runs real code at
-   ~50-100 MHz. Gen 1 needs its cache arrays reorganised for FPGA block RAM
-   first (planned for Rigel-1.1).
+2. **FPGA prototype** (Rigel-1.1): the caches are now built from FPGA-ready
+   memories, and `fpga/` contains a board build with block-RAM main memory, a
+   UART console and status LEDs, simulated end to end. One core (2 threads)
+   synthesizes to about 65% of a Lattice ECP5-85F (the ULX3S board). See
+   [FPGA.md](FPGA.md).
 3. **Small ASIC test chip**: community shuttle programs make small chips on
    older processes (130 nm) for a few hundred dollars; one Rigel core would
    run at roughly 50-100 MHz.

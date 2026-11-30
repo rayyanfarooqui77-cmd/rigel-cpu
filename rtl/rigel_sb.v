@@ -55,9 +55,10 @@ module rigel_sb #(
 
     reg [33:0]   e_line [0:N-1];
     reg [2:0]    e_dw   [0:N-1];    // dword index (only used by IO entries)
-    reg [511:0]  e_data [0:N-1];
     reg [63:0]   e_mask [0:N-1];
     reg          e_io   [0:N-1];
+    // entry data lives in a small RAM: read port 0 = head (drain),
+    // read port 1 = youngest overlapping entry (load forwarding)
     reg [PW-1:0] head;
     reg [PW:0]   count;
     reg          hsent, hpois;
@@ -75,11 +76,24 @@ module rigel_sb #(
                      !((count == 1) && (hsent || mreq_sent));
     assign c_ok = can_merge || (count < N);
 
+    // entry data RAM: writing only the stored bytes makes merge a plain write
+    reg  [PW-1:0] fidx;
+    wire [511:0]  head_line, fwd_line;
+    rigel_lutram #(.DEPTH(N), .WIDTH(512), .NBE(64), .NRD(2)) u_data (
+        .clk   (clk),
+        .raddr ({fidx, head}),
+        .rdata ({fwd_line, head_line}),
+        .we    (push),
+        .waddr (can_merge ? young : tail),
+        .wdata (c_data),
+        .wbe   (c_mask)
+    );
+
     // head request
     assign mreq_valid = (count != 0) && !hsent;
     assign mreq_type  = e_io[head] ? `RQ_IOWR : `RQ_WR;
     assign mreq_addr  = e_io[head] ? {e_line[head], e_dw[head], 3'b000} : {e_line[head], 6'd0};
-    assign mreq_data  = e_data[head];
+    assign mreq_data  = head_line;
     assign mreq_mask  = e_mask[head];
     assign head_io    = e_io[head];
 
@@ -101,35 +115,21 @@ module rigel_sb #(
         reg [PW-1:0] idx;
         reg [7:0]    m;
         reg [63:0]   mk;
-        reg [511:0]  dt;
         f_match = 1'b0;
         f_cover = 1'b0;
-        f_data  = 64'd0;
+        fidx    = head;
         for (k = 0; k < N; k = k + 1) begin
             idx = head + k;
             mk  = e_mask[idx];
             m   = mk[f_dw*8 +: 8];
             if ((k < count) && !e_io[idx] && (e_line[idx] == f_addr[39:6]) && ((m & f_mask) != 8'd0)) begin
-                dt      = e_data[idx];
                 f_match = 1'b1;
                 f_cover = ((m & f_mask) == f_mask);
-                f_data  = dt[f_dw*64 +: 64];
+                fidx    = idx;
             end
         end
+        f_data = fwd_line[f_dw*64 +: 64];
     end
-
-    // byte-masked merge of a whole line
-    function [511:0] merge512;
-        input [511:0] old;
-        input [511:0] nw;
-        input [63:0]  mask;
-        integer b;
-        begin
-            merge512 = old;
-            for (b = 0; b < 64; b = b + 1)
-                if (mask[b]) merge512[b*8 +: 8] = nw[b*8 +: 8];
-        end
-    endfunction
 
     wire do_new = push && !can_merge;
 
@@ -140,14 +140,12 @@ module rigel_sb #(
             hsent <= 1'b0;
             hpois <= 1'b0;
         end else begin
-            if (push) begin
+            if (push) begin                          // data goes to u_data
                 if (can_merge) begin
-                    e_data[young] <= merge512(e_data[young], c_data, c_mask);
                     e_mask[young] <= e_mask[young] | c_mask;
                 end else begin
                     e_line[tail] <= c_addr[39:6];
                     e_dw[tail]   <= c_addr[5:3];
-                    e_data[tail] <= c_data;
                     e_mask[tail] <= c_mask;
                     e_io[tail]   <= c_io;
                 end

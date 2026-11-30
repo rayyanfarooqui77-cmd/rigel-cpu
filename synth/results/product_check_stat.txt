@@ -1,181 +1,5 @@
 
-19. Printing statistics.
-
-=== $paramod$04b1e4dedb4008e28b166b2882c7a553622f7310\rigel_core ===
-
-        +----------Local Count, excluding submodules.
-        | 
-     3296 wires
-    60666 wire bits
-      360 public wires
-    10341 public wire bits
-       21 ports
-     1636 port bits
-     3208 cells
-       21   $add
-       41   $and
-      100   $dff
-      449   $eq
-        4   $ge
-      141   $logic_and
-       80   $logic_not
-       28   $logic_or
-        6   $lt
-        6   $mem_v2
-        1   $mul
-     2099   $mux
-        3   $ne
-       32   $neg
-       37   $not
-       31   $or
-       39   $pmux
-       10   $reduce_bool
-        1   $reduce_or
-       32   $shift
-       27   $shiftx
-       10   $shl
-        6   $shr
-        2   $sshr
-        1   $sub
-        1   $xor
-        6 submodules
-        1   $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
-        1   $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
-        2   $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
-        1   $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
-        1   rigel_mdu
-
-=== $paramod$598a54083798bfd7b5399be447a76d98591aa980\rigel_core ===
-
-        +----------Local Count, excluding submodules.
-        | 
-     3296 wires
-    60666 wire bits
-      360 public wires
-    10341 public wire bits
-       21 ports
-     1636 port bits
-     3208 cells
-       21   $add
-       41   $and
-      100   $dff
-      449   $eq
-        4   $ge
-      141   $logic_and
-       80   $logic_not
-       28   $logic_or
-        6   $lt
-        6   $mem_v2
-        1   $mul
-     2099   $mux
-        3   $ne
-       32   $neg
-       37   $not
-       31   $or
-       39   $pmux
-       10   $reduce_bool
-        1   $reduce_or
-       32   $shift
-       27   $shiftx
-       10   $shl
-        6   $shr
-        2   $sshr
-        1   $sub
-        1   $xor
-        6 submodules
-        1   $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
-        1   $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
-        2   $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
-        1   $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
-        1   rigel_mdu
-
-=== $paramod$69d16003ad07d43d52c37b995068a5481bd55b13\rigel_core ===
-
-        +----------Local Count, excluding submodules.
-        | 
-     3296 wires
-    60666 wire bits
-      360 public wires
-    10341 public wire bits
-       21 ports
-     1636 port bits
-     3208 cells
-       21   $add
-       41   $and
-      100   $dff
-      449   $eq
-        4   $ge
-      141   $logic_and
-       80   $logic_not
-       28   $logic_or
-        6   $lt
-        6   $mem_v2
-        1   $mul
-     2099   $mux
-        3   $ne
-       32   $neg
-       37   $not
-       31   $or
-       39   $pmux
-       10   $reduce_bool
-        1   $reduce_or
-       32   $shift
-       27   $shiftx
-       10   $shl
-        6   $shr
-        2   $sshr
-        1   $sub
-        1   $xor
-        6 submodules
-        1   $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
-        1   $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
-        2   $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
-        1   $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
-        1   rigel_mdu
-
-=== $paramod$98ee43b10018a2d7bacdefd3ecbcc38c45ec91eb\rigel_core ===
-
-        +----------Local Count, excluding submodules.
-        | 
-     3296 wires
-    60666 wire bits
-      360 public wires
-    10341 public wire bits
-       21 ports
-     1636 port bits
-     3208 cells
-       21   $add
-       41   $and
-      100   $dff
-      449   $eq
-        4   $ge
-      141   $logic_and
-       80   $logic_not
-       28   $logic_or
-        6   $lt
-        6   $mem_v2
-        1   $mul
-     2099   $mux
-        3   $ne
-       32   $neg
-       37   $not
-       31   $or
-       39   $pmux
-       10   $reduce_bool
-        1   $reduce_or
-       32   $shift
-       27   $shiftx
-       10   $shl
-        6   $shr
-        2   $sshr
-        1   $sub
-        1   $xor
-        6 submodules
-        1   $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
-        1   $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
-        2   $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
-        1   $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
-        1   rigel_mdu
+21. Printing statistics.
 
 === $paramod$b9a52a559ab9f4431bada73a2ccd30a5b2219d24\rigel_core ===
 
@@ -445,24 +269,57 @@
 
         +----------Local Count, excluding submodules.
         | 
-    10022 wires
-   449918 wire bits
-       74 public wires
-     8314 public wire bits
+     2381 wires
+    58469 wire bits
+       88 public wires
+    10514 public wire bits
        29 ports
      2697 port bits
-     9794 cells
-      295   $add
-       39   $dff
-      991   $eq
-      117   $logic_and
-       59   $logic_not
-       17   $logic_or
-        4   $mem_v2
-      291   $mul
-     7956   $mux
-       24   $pmux
+     2253 cells
+      166   $add
+       32   $dff
+      143   $eq
+      142   $logic_and
+       46   $logic_not
+       10   $logic_or
+        1   $mem_v2
+      162   $mul
+     1544   $mux
+        6   $pmux
         1   $reduce_bool
+       16 submodules
+        8   $paramod$914e5262909b980080b0229617035b8c7be78cc2\rigel_lutram
+        8   $paramod$aa5a7534558db17cb2de177e27a27759d95cd468\rigel_ram
+
+=== $paramod$5a50a2483efa3bd50207ca48f002fff7dca215d3\rigel_ram ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       19 wires
+      249 wire bits
+        8 public wires
+       70 public wire bits
+        8 ports
+       70 port bits
+       12 cells
+        1   $dff
+        1   $mem_v2
+       10   $mux
+
+=== $paramod$5afa628622c871a955d5be6dba62ffa0189ab732\rigel_ram ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       19 wires
+     5209 wire bits
+        8 public wires
+     1062 public wire bits
+        8 ports
+     1062 port bits
+       12 cells
+        1   $dff
+        1   $mem_v2
+       10   $mux
 
 === $paramod$f33bc628dd3bade4f2f1ee0618f3e23e514498f0\rigel_noc ===
 
@@ -516,19 +373,19 @@
 
         +----------Local Count, excluding submodules.
         | 
-      615 wires
-    16294 wire bits
-       34 public wires
-      666 public wire bits
-       22 ports
-      494 port bits
-      602 cells
+      617 wires
+    16296 wire bits
+       35 public wires
+      667 public wire bits
+       23 ports
+      495 port bits
+      603 cells
         1   $add
         2   $and
        11   $dff
        25   $eq
        49   $ge
-        6   $logic_and
+        7   $logic_and
        10   $logic_not
         8   $lt
         1   $mem_v2
@@ -881,57 +738,78 @@
 
         +----------Local Count, excluding submodules.
         | 
-     2737 wires
-    44512 wire bits
-      111 public wires
-     5079 public wire bits
+     2232 wires
+    30443 wire bits
+       83 public wires
+    11277 public wire bits
        28 ports
      2384 port bits
-     2611 cells
-       73   $add
-        3   $and
-       61   $dff
-      404   $eq
+     2139 cells
+       10   $add
+       14   $and
+       26   $dff
+      361   $eq
         2   $gt
-      107   $logic_and
-       51   $logic_not
-        4   $logic_or
+      132   $logic_and
+       61   $logic_not
+       16   $logic_or
         2   $lt
-        7   $mem_v2
-       68   $mul
-     1809   $mux
+        2   $mem_v2
+        5   $mul
+     1478   $mux
         2   $neg
         1   $not
-        5   $or
-        8   $pmux
+       16   $or
+        4   $pmux
         2   $shift
-        1   $shiftx
+        4   $shiftx
         1   $xor
+       24 submodules
+       12   $paramod$5a50a2483efa3bd50207ca48f002fff7dca215d3\rigel_ram
+       12   $paramod$5afa628622c871a955d5be6dba62ffa0189ab732\rigel_ram
 
-=== $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i ===
+=== $paramod$79e9449337be20b41fecd9ea2b253040d6f568bd\rigel_lutram ===
 
         +----------Local Count, excluding submodules.
         | 
-      586 wires
-    12491 wire bits
-       41 public wires
-     1302 public wire bits
-       17 ports
-      817 port bits
-      545 cells
-       69   $add
-        5   $and
-       19   $dff
-        9   $eq
-       15   $logic_and
-       11   $logic_not
-        4   $mem_v2
-       66   $mul
-      322   $mux
-        8   $neg
-        5   $not
-        4   $or
-        8   $shift
+       16 wires
+      285 wire bits
+        7 public wires
+      105 public wire bits
+        7 ports
+      105 port bits
+       10 cells
+        1   $mem_v2
+        9   $mux
+
+=== $paramod$1648fd1489ec2ecf66c926dc194259f6001c0614\rigel_ram ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       19 wires
+      364 wire bits
+        8 public wires
+       84 public wire bits
+        8 ports
+       84 port bits
+       12 cells
+        1   $dff
+        1   $mem_v2
+       10   $mux
+
+=== $paramod$7bbd1b7d30f26fb4e3ea1bcd0e05c305fb1304ba\rigel_lutram ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       16 wires
+      591 wire bits
+        7 public wires
+      411 public wire bits
+        7 ports
+      411 port bits
+       10 cells
+        1   $mem_v2
+        9   $mux
 
 === $paramod$2a0ee3468ae0689171e022149cd16855436594e2\rigel_rr_arb ===
 
@@ -960,18 +838,62 @@
        24   $shiftx
        24   $sub
 
+=== $paramod$64cc7245ad96378f2da153d95775ff0947222384\rigel_ram ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       82 wires
+     3547 wire bits
+        8 public wires
+      155 public wire bits
+        8 ports
+      155 port bits
+       75 cells
+        1   $dff
+        1   $mem_v2
+       73   $mux
+
+=== $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      412 wires
+     6789 wire bits
+       44 public wires
+     3471 public wire bits
+       17 ports
+      817 port bits
+      380 cells
+       28   $add
+        5   $and
+       17   $dff
+       60   $eq
+       83   $logic_and
+       28   $logic_not
+        1   $mem_v2
+       21   $mul
+      108   $mux
+        8   $neg
+        5   $not
+        4   $or
+        8   $shift
+        4   $shiftx
+       68 submodules
+       64   $paramod$1648fd1489ec2ecf66c926dc194259f6001c0614\rigel_ram
+        4   $paramod$79e9449337be20b41fecd9ea2b253040d6f568bd\rigel_lutram
+
 === $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb ===
 
         +----------Local Count, excluding submodules.
         | 
-      587 wires
-    22887 wire bits
-       41 public wires
-     1796 public wire bits
+      284 wires
+     6361 wire bits
+       44 public wires
+     2822 public wire bits
        26 ports
      1641 port bits
-      539 cells
-       16   $add
+      238 cells
+       13   $add
         8   $and
         4   $dff
        19   $eq
@@ -979,35 +901,69 @@
        10   $logic_not
         2   $logic_or
         5   $lt
-        5   $mem_v2
-        8   $mul
-      416   $mux
+        4   $mem_v2
+        5   $mul
+      125   $mux
         2   $or
         6   $reduce_bool
-        8   $shiftx
+        5   $shiftx
         2   $sub
+        1 submodules
+        1   $paramod$b41ffc039a69ac7ebde9e0d2ce3d052cbcd93d81\rigel_lutram
 
 === $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d ===
 
         +----------Local Count, excluding submodules.
         | 
-     5841 wires
-   169165 wire bits
-       43 public wires
-     2268 public wire bits
+     1602 wires
+    28203 wire bits
+       72 public wires
+     6216 public wire bits
        16 ports
      1553 port bits
-     5709 cells
-      298   $add
-       14   $dff
-       53   $eq
-       75   $logic_and
-       19   $logic_not
-        4   $mem_v2
-      296   $mul
-     4916   $mux
-       32   $reduce_bool
-        2   $shiftx
+     1504 cells
+      102   $add
+       15   $dff
+      104   $eq
+      186   $logic_and
+       72   $logic_not
+       32   $logic_or
+        1   $mem_v2
+       96   $mul
+      890   $mux
+        6   $shiftx
+       36 submodules
+       32   $paramod$64cc7245ad96378f2da153d95775ff0947222384\rigel_ram
+        4   $paramod$7bbd1b7d30f26fb4e3ea1bcd0e05c305fb1304ba\rigel_lutram
+
+=== $paramod$914e5262909b980080b0229617035b8c7be78cc2\rigel_lutram ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       16 wires
+      545 wire bits
+        7 public wires
+      377 public wire bits
+        7 ports
+      377 port bits
+       10 cells
+        1   $mem_v2
+        9   $mux
+
+=== $paramod$aa5a7534558db17cb2de177e27a27759d95cd468\rigel_ram ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      586 wires
+   201051 wire bits
+        8 public wires
+     1115 public wire bits
+        8 ports
+     1115 port bits
+      579 cells
+        1   $dff
+        1   $mem_v2
+      577   $mux
 
 === $paramod$79cd1eeff8656c30d7dd7f45c3086c554769b163\rigel_rr_arb ===
 
@@ -1035,6 +991,47 @@
        15   $shift
         8   $shiftx
         8   $sub
+
+=== $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      107 wires
+      759 wire bits
+       10 public wires
+       58 public wire bits
+        7 ports
+       19 port bits
+      102 cells
+        7   $add
+        5   $and
+        1   $dff
+        1   $eq
+        6   $ge
+        6   $logic_and
+        5   $logic_not
+       26   $mux
+       11   $neg
+        5   $not
+        5   $or
+        1   $reduce_or
+       11   $shift
+        6   $shiftx
+        6   $sub
+
+=== $paramod$b41ffc039a69ac7ebde9e0d2ce3d052cbcd93d81\rigel_lutram ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      583 wires
+   198600 wire bits
+        7 public wires
+     1608 public wire bits
+        7 ports
+     1608 port bits
+      577 cells
+        1   $mem_v2
+      576   $mux
 
 === $paramod$8c504928d069c415d4a2622778c0f8adc8bb0267\rigel_core ===
 
@@ -1124,73 +1121,6 @@
         1   $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
         1   rigel_mdu
 
-=== $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110 ===
-
-        +----------Local Count, excluding submodules.
-        | 
-      107 wires
-      759 wire bits
-       10 public wires
-       58 public wire bits
-        7 ports
-       19 port bits
-      102 cells
-        7   $add
-        5   $and
-        1   $dff
-        1   $eq
-        6   $ge
-        6   $logic_and
-        5   $logic_not
-       26   $mux
-       11   $neg
-        5   $not
-        5   $or
-        1   $reduce_or
-       11   $shift
-        6   $shiftx
-        6   $sub
-
-=== rigel_soc ===
-
-        +----------Local Count, excluding submodules.
-        | 
-      134 wires
-    51314 wire bits
-      134 public wires
-    51314 public wire bits
-       19 ports
-     4569 port bits
-       35 submodules
-        1   $paramod$0a54403c93f0b39174543d98f1a7023be6cf3ada\rigel_tile
-        1   $paramod$0a95e8e68aa300abd44c120ca4439f80b8aba5fd\rigel_tile
-        1   $paramod$1847eee7f9579649c739d7bb8c913783411f9944\rigel_tile
-        1   $paramod$19059c146f75c80a5936a5e4fb1ad68507384a96\rigel_tile
-        1   $paramod$1ee0ea676a83a8eec159f9641a59d217a7c27970\rigel_tile
-        1   $paramod$277250fd829d46b0f9ec35e3037d105d9dc45f74\rigel_tile
-        1   $paramod$2d0bd07a0f588a6f4084980d7a58c9fb2304b6ab\rigel_tile
-        1   $paramod$3aff469a77cdef852375bbf472c35d6765629fc8\rigel_tile
-        1   $paramod$444f915fed46786950c9c290a7adba8d4a3f6e46\rigel_tile
-        1   $paramod$450afe06b12146915425fe16ffc98bc3ace88038\rigel_tile
-        1   $paramod$4867938367d5d534a08c3caec11c78efc3e5fd6c\rigel_tile
-        1   $paramod$58bfdbf71d039189c9067aaede5dbd248f0c34f3\rigel_tile
-        1   $paramod$65c4e210ab585403462880a84c4db664167b12e5\rigel_tile
-        8   $paramod$6d4a941087fbfe7a2af52254eed91fd72da345fd\rigel_l3_slice
-        1   $paramod$9c51bf239e9b46d99b613f442b86d1cb1eaa9c65\rigel_tile
-        1   $paramod$aa31e5ef982518dd874739e0ad0fe78ac5ecb397\rigel_tile
-        1   $paramod$acccc2de0bfdc804a7306e3a8a8425c8ad1d55ef\rigel_tile
-        1   $paramod$af635ec68d8c4f8aaa7d4b2fe750ddde9f947eea\rigel_tile
-        1   $paramod$b84807b70fe7e2a4a98e4918abf05f085e00463b\rigel_io
-        1   $paramod$bbcab573d37bc39e1ac63ccf1a0bfccbc112b989\rigel_mem_arb
-        1   $paramod$c11c5af3963bfd02d293a0c465683c5daad08f11\rigel_tile
-        1   $paramod$e6242b3d2c87fbf57ac9ce75925b2898477ac3ed\rigel_tile
-        1   $paramod$f33bc628dd3bade4f2f1ee0618f3e23e514498f0\rigel_noc
-        1   $paramod$f399a8dc4ec4d7bbe7d2010e20bf86f5cfa41f59\rigel_tile
-        1   $paramod$f7ddee1be2dd9c75c25be6df744835264c66c31a\rigel_tile
-        1   $paramod$f84f43bd97e3207c29dab69905403e8c19bcdcde\rigel_tile
-        1   $paramod$fb85e088258758597a305ed4ca7e7c4b684ba1f1\rigel_tile
-        1   $paramod$fd56fd8a4bf87ce4386f723c91a85eadaa353a98\rigel_tile
-
 === $paramod$e7ee982fcfb9f644ce169ae3848c25c5b57add0b\rigel_core ===
 
         +----------Local Count, excluding submodules.
@@ -1278,6 +1208,46 @@
         2   $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
         1   $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
         1   rigel_mdu
+
+=== rigel_soc ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      135 wires
+    51315 wire bits
+      135 public wires
+    51315 public wire bits
+       20 ports
+     4570 port bits
+       35 submodules
+        1   $paramod$0a54403c93f0b39174543d98f1a7023be6cf3ada\rigel_tile
+        1   $paramod$0a95e8e68aa300abd44c120ca4439f80b8aba5fd\rigel_tile
+        1   $paramod$1847eee7f9579649c739d7bb8c913783411f9944\rigel_tile
+        1   $paramod$19059c146f75c80a5936a5e4fb1ad68507384a96\rigel_tile
+        1   $paramod$1ee0ea676a83a8eec159f9641a59d217a7c27970\rigel_tile
+        1   $paramod$277250fd829d46b0f9ec35e3037d105d9dc45f74\rigel_tile
+        1   $paramod$2d0bd07a0f588a6f4084980d7a58c9fb2304b6ab\rigel_tile
+        1   $paramod$3aff469a77cdef852375bbf472c35d6765629fc8\rigel_tile
+        1   $paramod$444f915fed46786950c9c290a7adba8d4a3f6e46\rigel_tile
+        1   $paramod$450afe06b12146915425fe16ffc98bc3ace88038\rigel_tile
+        1   $paramod$4867938367d5d534a08c3caec11c78efc3e5fd6c\rigel_tile
+        1   $paramod$58bfdbf71d039189c9067aaede5dbd248f0c34f3\rigel_tile
+        1   $paramod$65c4e210ab585403462880a84c4db664167b12e5\rigel_tile
+        8   $paramod$6d4a941087fbfe7a2af52254eed91fd72da345fd\rigel_l3_slice
+        1   $paramod$9c51bf239e9b46d99b613f442b86d1cb1eaa9c65\rigel_tile
+        1   $paramod$aa31e5ef982518dd874739e0ad0fe78ac5ecb397\rigel_tile
+        1   $paramod$acccc2de0bfdc804a7306e3a8a8425c8ad1d55ef\rigel_tile
+        1   $paramod$af635ec68d8c4f8aaa7d4b2fe750ddde9f947eea\rigel_tile
+        1   $paramod$b84807b70fe7e2a4a98e4918abf05f085e00463b\rigel_io
+        1   $paramod$bbcab573d37bc39e1ac63ccf1a0bfccbc112b989\rigel_mem_arb
+        1   $paramod$c11c5af3963bfd02d293a0c465683c5daad08f11\rigel_tile
+        1   $paramod$e6242b3d2c87fbf57ac9ce75925b2898477ac3ed\rigel_tile
+        1   $paramod$f33bc628dd3bade4f2f1ee0618f3e23e514498f0\rigel_noc
+        1   $paramod$f399a8dc4ec4d7bbe7d2010e20bf86f5cfa41f59\rigel_tile
+        1   $paramod$f7ddee1be2dd9c75c25be6df744835264c66c31a\rigel_tile
+        1   $paramod$f84f43bd97e3207c29dab69905403e8c19bcdcde\rigel_tile
+        1   $paramod$fb85e088258758597a305ed4ca7e7c4b684ba1f1\rigel_tile
+        1   $paramod$fd56fd8a4bf87ce4386f723c91a85eadaa353a98\rigel_tile
 
 === $paramod$5df26f5088817e7f39654f79ccb2fc688f29c312\rigel_core ===
 
@@ -1675,6 +1645,94 @@
         1   $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
         1   rigel_mdu
 
+=== $paramod$512f827406f55ce46f39ceecd2f97a54ee358d2b\rigel_core ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     3296 wires
+    60666 wire bits
+      360 public wires
+    10341 public wire bits
+       21 ports
+     1636 port bits
+     3208 cells
+       21   $add
+       41   $and
+      100   $dff
+      449   $eq
+        4   $ge
+      141   $logic_and
+       80   $logic_not
+       28   $logic_or
+        6   $lt
+        6   $mem_v2
+        1   $mul
+     2099   $mux
+        3   $ne
+       32   $neg
+       37   $not
+       31   $or
+       39   $pmux
+       10   $reduce_bool
+        1   $reduce_or
+       32   $shift
+       27   $shiftx
+       10   $shl
+        6   $shr
+        2   $sshr
+        1   $sub
+        1   $xor
+        6 submodules
+        1   $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
+        1   $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
+        2   $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+        1   $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
+        1   rigel_mdu
+
+=== $paramod$04b1e4dedb4008e28b166b2882c7a553622f7310\rigel_core ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     3296 wires
+    60666 wire bits
+      360 public wires
+    10341 public wire bits
+       21 ports
+     1636 port bits
+     3208 cells
+       21   $add
+       41   $and
+      100   $dff
+      449   $eq
+        4   $ge
+      141   $logic_and
+       80   $logic_not
+       28   $logic_or
+        6   $lt
+        6   $mem_v2
+        1   $mul
+     2099   $mux
+        3   $ne
+       32   $neg
+       37   $not
+       31   $or
+       39   $pmux
+       10   $reduce_bool
+        1   $reduce_or
+       32   $shift
+       27   $shiftx
+       10   $shl
+        6   $shr
+        2   $sshr
+        1   $sub
+        1   $xor
+        6 submodules
+        1   $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
+        1   $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
+        2   $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+        1   $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
+        1   rigel_mdu
+
 === rigel_mdu ===
 
         +----------Local Count, excluding submodules.
@@ -1701,7 +1759,95 @@
         2   $sub
         1   $xor
 
-=== $paramod$512f827406f55ce46f39ceecd2f97a54ee358d2b\rigel_core ===
+=== $paramod$598a54083798bfd7b5399be447a76d98591aa980\rigel_core ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     3296 wires
+    60666 wire bits
+      360 public wires
+    10341 public wire bits
+       21 ports
+     1636 port bits
+     3208 cells
+       21   $add
+       41   $and
+      100   $dff
+      449   $eq
+        4   $ge
+      141   $logic_and
+       80   $logic_not
+       28   $logic_or
+        6   $lt
+        6   $mem_v2
+        1   $mul
+     2099   $mux
+        3   $ne
+       32   $neg
+       37   $not
+       31   $or
+       39   $pmux
+       10   $reduce_bool
+        1   $reduce_or
+       32   $shift
+       27   $shiftx
+       10   $shl
+        6   $shr
+        2   $sshr
+        1   $sub
+        1   $xor
+        6 submodules
+        1   $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
+        1   $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
+        2   $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+        1   $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
+        1   rigel_mdu
+
+=== $paramod$69d16003ad07d43d52c37b995068a5481bd55b13\rigel_core ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     3296 wires
+    60666 wire bits
+      360 public wires
+    10341 public wire bits
+       21 ports
+     1636 port bits
+     3208 cells
+       21   $add
+       41   $and
+      100   $dff
+      449   $eq
+        4   $ge
+      141   $logic_and
+       80   $logic_not
+       28   $logic_or
+        6   $lt
+        6   $mem_v2
+        1   $mul
+     2099   $mux
+        3   $ne
+       32   $neg
+       37   $not
+       31   $or
+       39   $pmux
+       10   $reduce_bool
+        1   $reduce_or
+       32   $shift
+       27   $shiftx
+       10   $shl
+        6   $shr
+        2   $sshr
+        1   $sub
+        1   $xor
+        6 submodules
+        1   $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
+        1   $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
+        2   $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+        1   $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
+        1   rigel_mdu
+
+=== $paramod$98ee43b10018a2d7bacdefd3ecbcc38c45ec91eb\rigel_core ===
 
         +----------Local Count, excluding submodules.
         | 
@@ -1749,216 +1895,386 @@
 
         +----------Count including submodules.
         | 
-   523223 rigel_soc
+   440176 rigel_soc
      3208   $paramod$5df26f5088817e7f39654f79ccb2fc688f29c312\rigel_core
-     5709     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
-      545     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
-      539     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+     1504     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
+       75       $paramod$64cc7245ad96378f2da153d95775ff0947222384\rigel_ram
+       10       $paramod$7bbd1b7d30f26fb4e3ea1bcd0e05c305fb1304ba\rigel_lutram
+      380     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
+       12       $paramod$1648fd1489ec2ecf66c926dc194259f6001c0614\rigel_ram
+       10       $paramod$79e9449337be20b41fecd9ea2b253040d6f568bd\rigel_lutram
+      238     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+      577       $paramod$b41ffc039a69ac7ebde9e0d2ce3d052cbcd93d81\rigel_lutram
       102     $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
       168     rigel_mdu
-     9794   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+     2253   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+       10     $paramod$914e5262909b980080b0229617035b8c7be78cc2\rigel_lutram
+      579     $paramod$aa5a7534558db17cb2de177e27a27759d95cd468\rigel_ram
      3208   $paramod$598a54083798bfd7b5399be447a76d98591aa980\rigel_core
-     5709     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
-      545     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
-      539     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+     1504     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
+       75       $paramod$64cc7245ad96378f2da153d95775ff0947222384\rigel_ram
+       10       $paramod$7bbd1b7d30f26fb4e3ea1bcd0e05c305fb1304ba\rigel_lutram
+      380     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
+       12       $paramod$1648fd1489ec2ecf66c926dc194259f6001c0614\rigel_ram
+       10       $paramod$79e9449337be20b41fecd9ea2b253040d6f568bd\rigel_lutram
+      238     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+      577       $paramod$b41ffc039a69ac7ebde9e0d2ce3d052cbcd93d81\rigel_lutram
       102     $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
       168     rigel_mdu
-     9794   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+     2253   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+       10     $paramod$914e5262909b980080b0229617035b8c7be78cc2\rigel_lutram
+      579     $paramod$aa5a7534558db17cb2de177e27a27759d95cd468\rigel_ram
      3208   $paramod$950310362d2d1fa00ba7c0ebc2ac8d05aec66ab2\rigel_core
-     5709     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
-      545     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
-      539     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+     1504     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
+       75       $paramod$64cc7245ad96378f2da153d95775ff0947222384\rigel_ram
+       10       $paramod$7bbd1b7d30f26fb4e3ea1bcd0e05c305fb1304ba\rigel_lutram
+      380     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
+       12       $paramod$1648fd1489ec2ecf66c926dc194259f6001c0614\rigel_ram
+       10       $paramod$79e9449337be20b41fecd9ea2b253040d6f568bd\rigel_lutram
+      238     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+      577       $paramod$b41ffc039a69ac7ebde9e0d2ce3d052cbcd93d81\rigel_lutram
       102     $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
       168     rigel_mdu
-     9794   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+     2253   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+       10     $paramod$914e5262909b980080b0229617035b8c7be78cc2\rigel_lutram
+      579     $paramod$aa5a7534558db17cb2de177e27a27759d95cd468\rigel_ram
      3208   $paramod$0c3d910fe51f55ede7cbf118e1c1224f3fd4518f\rigel_core
-     5709     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
-      545     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
-      539     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+     1504     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
+       75       $paramod$64cc7245ad96378f2da153d95775ff0947222384\rigel_ram
+       10       $paramod$7bbd1b7d30f26fb4e3ea1bcd0e05c305fb1304ba\rigel_lutram
+      380     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
+       12       $paramod$1648fd1489ec2ecf66c926dc194259f6001c0614\rigel_ram
+       10       $paramod$79e9449337be20b41fecd9ea2b253040d6f568bd\rigel_lutram
+      238     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+      577       $paramod$b41ffc039a69ac7ebde9e0d2ce3d052cbcd93d81\rigel_lutram
       102     $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
       168     rigel_mdu
-     9794   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+     2253   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+       10     $paramod$914e5262909b980080b0229617035b8c7be78cc2\rigel_lutram
+      579     $paramod$aa5a7534558db17cb2de177e27a27759d95cd468\rigel_ram
      3208   $paramod$77bf5eee8c556c8492427286cbf616fb73143819\rigel_core
-     5709     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
-      545     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
-      539     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+     1504     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
+       75       $paramod$64cc7245ad96378f2da153d95775ff0947222384\rigel_ram
+       10       $paramod$7bbd1b7d30f26fb4e3ea1bcd0e05c305fb1304ba\rigel_lutram
+      380     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
+       12       $paramod$1648fd1489ec2ecf66c926dc194259f6001c0614\rigel_ram
+       10       $paramod$79e9449337be20b41fecd9ea2b253040d6f568bd\rigel_lutram
+      238     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+      577       $paramod$b41ffc039a69ac7ebde9e0d2ce3d052cbcd93d81\rigel_lutram
       102     $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
       168     rigel_mdu
-     9794   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+     2253   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+       10     $paramod$914e5262909b980080b0229617035b8c7be78cc2\rigel_lutram
+      579     $paramod$aa5a7534558db17cb2de177e27a27759d95cd468\rigel_ram
      3208   $paramod$6e08d60a1e3495e0612ce0236fcf82bd4196c2bd\rigel_core
-     5709     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
-      545     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
-      539     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+     1504     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
+       75       $paramod$64cc7245ad96378f2da153d95775ff0947222384\rigel_ram
+       10       $paramod$7bbd1b7d30f26fb4e3ea1bcd0e05c305fb1304ba\rigel_lutram
+      380     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
+       12       $paramod$1648fd1489ec2ecf66c926dc194259f6001c0614\rigel_ram
+       10       $paramod$79e9449337be20b41fecd9ea2b253040d6f568bd\rigel_lutram
+      238     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+      577       $paramod$b41ffc039a69ac7ebde9e0d2ce3d052cbcd93d81\rigel_lutram
       102     $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
       168     rigel_mdu
-     9794   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+     2253   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+       10     $paramod$914e5262909b980080b0229617035b8c7be78cc2\rigel_lutram
+      579     $paramod$aa5a7534558db17cb2de177e27a27759d95cd468\rigel_ram
      3208   $paramod$5f49842e8a64eab0099980c8d7a6fc3de7aa5449\rigel_core
-     5709     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
-      545     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
-      539     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+     1504     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
+       75       $paramod$64cc7245ad96378f2da153d95775ff0947222384\rigel_ram
+       10       $paramod$7bbd1b7d30f26fb4e3ea1bcd0e05c305fb1304ba\rigel_lutram
+      380     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
+       12       $paramod$1648fd1489ec2ecf66c926dc194259f6001c0614\rigel_ram
+       10       $paramod$79e9449337be20b41fecd9ea2b253040d6f568bd\rigel_lutram
+      238     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+      577       $paramod$b41ffc039a69ac7ebde9e0d2ce3d052cbcd93d81\rigel_lutram
       102     $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
       168     rigel_mdu
-     9794   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+     2253   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+       10     $paramod$914e5262909b980080b0229617035b8c7be78cc2\rigel_lutram
+      579     $paramod$aa5a7534558db17cb2de177e27a27759d95cd468\rigel_ram
      3208   $paramod$b79d1d8eccc33634d05a1fc4108c46a8b25d44ac\rigel_core
-     5709     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
-      545     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
-      539     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+     1504     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
+       75       $paramod$64cc7245ad96378f2da153d95775ff0947222384\rigel_ram
+       10       $paramod$7bbd1b7d30f26fb4e3ea1bcd0e05c305fb1304ba\rigel_lutram
+      380     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
+       12       $paramod$1648fd1489ec2ecf66c926dc194259f6001c0614\rigel_ram
+       10       $paramod$79e9449337be20b41fecd9ea2b253040d6f568bd\rigel_lutram
+      238     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+      577       $paramod$b41ffc039a69ac7ebde9e0d2ce3d052cbcd93d81\rigel_lutram
       102     $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
       168     rigel_mdu
-     9794   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+     2253   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+       10     $paramod$914e5262909b980080b0229617035b8c7be78cc2\rigel_lutram
+      579     $paramod$aa5a7534558db17cb2de177e27a27759d95cd468\rigel_ram
      3208   $paramod$a346cda2c9cd88479558922ff0bb2dc18b881acc\rigel_core
-     5709     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
-      545     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
-      539     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+     1504     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
+       75       $paramod$64cc7245ad96378f2da153d95775ff0947222384\rigel_ram
+       10       $paramod$7bbd1b7d30f26fb4e3ea1bcd0e05c305fb1304ba\rigel_lutram
+      380     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
+       12       $paramod$1648fd1489ec2ecf66c926dc194259f6001c0614\rigel_ram
+       10       $paramod$79e9449337be20b41fecd9ea2b253040d6f568bd\rigel_lutram
+      238     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+      577       $paramod$b41ffc039a69ac7ebde9e0d2ce3d052cbcd93d81\rigel_lutram
       102     $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
       168     rigel_mdu
-     9794   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+     2253   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+       10     $paramod$914e5262909b980080b0229617035b8c7be78cc2\rigel_lutram
+      579     $paramod$aa5a7534558db17cb2de177e27a27759d95cd468\rigel_ram
      3208   $paramod$5c0509f53fc3d2bb350117e53ea3d082a93edd04\rigel_core
-     5709     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
-      545     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
-      539     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+     1504     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
+       75       $paramod$64cc7245ad96378f2da153d95775ff0947222384\rigel_ram
+       10       $paramod$7bbd1b7d30f26fb4e3ea1bcd0e05c305fb1304ba\rigel_lutram
+      380     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
+       12       $paramod$1648fd1489ec2ecf66c926dc194259f6001c0614\rigel_ram
+       10       $paramod$79e9449337be20b41fecd9ea2b253040d6f568bd\rigel_lutram
+      238     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+      577       $paramod$b41ffc039a69ac7ebde9e0d2ce3d052cbcd93d81\rigel_lutram
       102     $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
       168     rigel_mdu
-     9794   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+     2253   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+       10     $paramod$914e5262909b980080b0229617035b8c7be78cc2\rigel_lutram
+      579     $paramod$aa5a7534558db17cb2de177e27a27759d95cd468\rigel_ram
      3208   $paramod$71a22d4f34c534c4aa00fed80c3e47a0fcec7b55\rigel_core
-     5709     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
-      545     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
-      539     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+     1504     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
+       75       $paramod$64cc7245ad96378f2da153d95775ff0947222384\rigel_ram
+       10       $paramod$7bbd1b7d30f26fb4e3ea1bcd0e05c305fb1304ba\rigel_lutram
+      380     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
+       12       $paramod$1648fd1489ec2ecf66c926dc194259f6001c0614\rigel_ram
+       10       $paramod$79e9449337be20b41fecd9ea2b253040d6f568bd\rigel_lutram
+      238     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+      577       $paramod$b41ffc039a69ac7ebde9e0d2ce3d052cbcd93d81\rigel_lutram
       102     $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
       168     rigel_mdu
-     9794   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+     2253   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+       10     $paramod$914e5262909b980080b0229617035b8c7be78cc2\rigel_lutram
+      579     $paramod$aa5a7534558db17cb2de177e27a27759d95cd468\rigel_ram
      3208   $paramod$37c26ddeeb2501a5cfedd88a6562123bf533172a\rigel_core
-     5709     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
-      545     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
-      539     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+     1504     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
+       75       $paramod$64cc7245ad96378f2da153d95775ff0947222384\rigel_ram
+       10       $paramod$7bbd1b7d30f26fb4e3ea1bcd0e05c305fb1304ba\rigel_lutram
+      380     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
+       12       $paramod$1648fd1489ec2ecf66c926dc194259f6001c0614\rigel_ram
+       10       $paramod$79e9449337be20b41fecd9ea2b253040d6f568bd\rigel_lutram
+      238     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+      577       $paramod$b41ffc039a69ac7ebde9e0d2ce3d052cbcd93d81\rigel_lutram
       102     $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
       168     rigel_mdu
-     9794   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+     2253   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+       10     $paramod$914e5262909b980080b0229617035b8c7be78cc2\rigel_lutram
+      579     $paramod$aa5a7534558db17cb2de177e27a27759d95cd468\rigel_ram
      3208   $paramod$98ee43b10018a2d7bacdefd3ecbcc38c45ec91eb\rigel_core
-     5709     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
-      545     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
-      539     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+     1504     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
+       75       $paramod$64cc7245ad96378f2da153d95775ff0947222384\rigel_ram
+       10       $paramod$7bbd1b7d30f26fb4e3ea1bcd0e05c305fb1304ba\rigel_lutram
+      380     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
+       12       $paramod$1648fd1489ec2ecf66c926dc194259f6001c0614\rigel_ram
+       10       $paramod$79e9449337be20b41fecd9ea2b253040d6f568bd\rigel_lutram
+      238     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+      577       $paramod$b41ffc039a69ac7ebde9e0d2ce3d052cbcd93d81\rigel_lutram
       102     $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
       168     rigel_mdu
-     9794   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
-     2611 $paramod$6d4a941087fbfe7a2af52254eed91fd72da345fd\rigel_l3_slice
-     9794   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+     2253   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+       10     $paramod$914e5262909b980080b0229617035b8c7be78cc2\rigel_lutram
+      579     $paramod$aa5a7534558db17cb2de177e27a27759d95cd468\rigel_ram
+     2139 $paramod$6d4a941087fbfe7a2af52254eed91fd72da345fd\rigel_l3_slice
+       12   $paramod$5a50a2483efa3bd50207ca48f002fff7dca215d3\rigel_ram
+       12   $paramod$5afa628622c871a955d5be6dba62ffa0189ab732\rigel_ram
+     2253   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+       10     $paramod$914e5262909b980080b0229617035b8c7be78cc2\rigel_lutram
+      579     $paramod$aa5a7534558db17cb2de177e27a27759d95cd468\rigel_ram
      3208   $paramod$e7ee982fcfb9f644ce169ae3848c25c5b57add0b\rigel_core
-     5709     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
-      545     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
-      539     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+     1504     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
+       75       $paramod$64cc7245ad96378f2da153d95775ff0947222384\rigel_ram
+       10       $paramod$7bbd1b7d30f26fb4e3ea1bcd0e05c305fb1304ba\rigel_lutram
+      380     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
+       12       $paramod$1648fd1489ec2ecf66c926dc194259f6001c0614\rigel_ram
+       10       $paramod$79e9449337be20b41fecd9ea2b253040d6f568bd\rigel_lutram
+      238     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+      577       $paramod$b41ffc039a69ac7ebde9e0d2ce3d052cbcd93d81\rigel_lutram
       102     $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
       168     rigel_mdu
      3208   $paramod$afcfee523877c184a9860b4362439519b25ba589\rigel_core
-     5709     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
-      545     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
-      539     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+     1504     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
+       75       $paramod$64cc7245ad96378f2da153d95775ff0947222384\rigel_ram
+       10       $paramod$7bbd1b7d30f26fb4e3ea1bcd0e05c305fb1304ba\rigel_lutram
+      380     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
+       12       $paramod$1648fd1489ec2ecf66c926dc194259f6001c0614\rigel_ram
+       10       $paramod$79e9449337be20b41fecd9ea2b253040d6f568bd\rigel_lutram
+      238     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+      577       $paramod$b41ffc039a69ac7ebde9e0d2ce3d052cbcd93d81\rigel_lutram
       102     $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
       168     rigel_mdu
-     9794   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+     2253   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+       10     $paramod$914e5262909b980080b0229617035b8c7be78cc2\rigel_lutram
+      579     $paramod$aa5a7534558db17cb2de177e27a27759d95cd468\rigel_ram
      3208   $paramod$b9a52a559ab9f4431bada73a2ccd30a5b2219d24\rigel_core
-     5709     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
-      545     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
-      539     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+     1504     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
+       75       $paramod$64cc7245ad96378f2da153d95775ff0947222384\rigel_ram
+       10       $paramod$7bbd1b7d30f26fb4e3ea1bcd0e05c305fb1304ba\rigel_lutram
+      380     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
+       12       $paramod$1648fd1489ec2ecf66c926dc194259f6001c0614\rigel_ram
+       10       $paramod$79e9449337be20b41fecd9ea2b253040d6f568bd\rigel_lutram
+      238     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+      577       $paramod$b41ffc039a69ac7ebde9e0d2ce3d052cbcd93d81\rigel_lutram
       102     $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
       168     rigel_mdu
-     9794   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+     2253   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+       10     $paramod$914e5262909b980080b0229617035b8c7be78cc2\rigel_lutram
+      579     $paramod$aa5a7534558db17cb2de177e27a27759d95cd468\rigel_ram
      3208   $paramod$69d16003ad07d43d52c37b995068a5481bd55b13\rigel_core
-     5709     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
-      545     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
-      539     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+     1504     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
+       75       $paramod$64cc7245ad96378f2da153d95775ff0947222384\rigel_ram
+       10       $paramod$7bbd1b7d30f26fb4e3ea1bcd0e05c305fb1304ba\rigel_lutram
+      380     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
+       12       $paramod$1648fd1489ec2ecf66c926dc194259f6001c0614\rigel_ram
+       10       $paramod$79e9449337be20b41fecd9ea2b253040d6f568bd\rigel_lutram
+      238     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+      577       $paramod$b41ffc039a69ac7ebde9e0d2ce3d052cbcd93d81\rigel_lutram
       102     $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
       168     rigel_mdu
-     9794   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
-      602 $paramod$b84807b70fe7e2a4a98e4918abf05f085e00463b\rigel_io
+     2253   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+       10     $paramod$914e5262909b980080b0229617035b8c7be78cc2\rigel_lutram
+      579     $paramod$aa5a7534558db17cb2de177e27a27759d95cd468\rigel_ram
+      603 $paramod$b84807b70fe7e2a4a98e4918abf05f085e00463b\rigel_io
        24 $paramod$bbcab573d37bc39e1ac63ccf1a0bfccbc112b989\rigel_mem_arb
       136   $paramod$79cd1eeff8656c30d7dd7f45c3086c554769b163\rigel_rr_arb
      3208   $paramod$512f827406f55ce46f39ceecd2f97a54ee358d2b\rigel_core
-     5709     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
-      545     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
-      539     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+     1504     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
+       75       $paramod$64cc7245ad96378f2da153d95775ff0947222384\rigel_ram
+       10       $paramod$7bbd1b7d30f26fb4e3ea1bcd0e05c305fb1304ba\rigel_lutram
+      380     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
+       12       $paramod$1648fd1489ec2ecf66c926dc194259f6001c0614\rigel_ram
+       10       $paramod$79e9449337be20b41fecd9ea2b253040d6f568bd\rigel_lutram
+      238     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+      577       $paramod$b41ffc039a69ac7ebde9e0d2ce3d052cbcd93d81\rigel_lutram
       102     $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
       168     rigel_mdu
-     9794   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+     2253   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+       10     $paramod$914e5262909b980080b0229617035b8c7be78cc2\rigel_lutram
+      579     $paramod$aa5a7534558db17cb2de177e27a27759d95cd468\rigel_ram
      3208   $paramod$d8e254783ce32365ab5d0ea3a4b34c0478b08efa\rigel_core
-     5709     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
-      545     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
-      539     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+     1504     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
+       75       $paramod$64cc7245ad96378f2da153d95775ff0947222384\rigel_ram
+       10       $paramod$7bbd1b7d30f26fb4e3ea1bcd0e05c305fb1304ba\rigel_lutram
+      380     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
+       12       $paramod$1648fd1489ec2ecf66c926dc194259f6001c0614\rigel_ram
+       10       $paramod$79e9449337be20b41fecd9ea2b253040d6f568bd\rigel_lutram
+      238     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+      577       $paramod$b41ffc039a69ac7ebde9e0d2ce3d052cbcd93d81\rigel_lutram
       102     $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
       168     rigel_mdu
-     9794   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+     2253   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+       10     $paramod$914e5262909b980080b0229617035b8c7be78cc2\rigel_lutram
+      579     $paramod$aa5a7534558db17cb2de177e27a27759d95cd468\rigel_ram
      3405 $paramod$f33bc628dd3bade4f2f1ee0618f3e23e514498f0\rigel_noc
       408   $paramod$2a0ee3468ae0689171e022149cd16855436594e2\rigel_rr_arb
      3208   $paramod$04b1e4dedb4008e28b166b2882c7a553622f7310\rigel_core
-     5709     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
-      545     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
-      539     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+     1504     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
+       75       $paramod$64cc7245ad96378f2da153d95775ff0947222384\rigel_ram
+       10       $paramod$7bbd1b7d30f26fb4e3ea1bcd0e05c305fb1304ba\rigel_lutram
+      380     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
+       12       $paramod$1648fd1489ec2ecf66c926dc194259f6001c0614\rigel_ram
+       10       $paramod$79e9449337be20b41fecd9ea2b253040d6f568bd\rigel_lutram
+      238     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+      577       $paramod$b41ffc039a69ac7ebde9e0d2ce3d052cbcd93d81\rigel_lutram
       102     $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
       168     rigel_mdu
-     9794   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+     2253   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+       10     $paramod$914e5262909b980080b0229617035b8c7be78cc2\rigel_lutram
+      579     $paramod$aa5a7534558db17cb2de177e27a27759d95cd468\rigel_ram
      3208   $paramod$8c504928d069c415d4a2622778c0f8adc8bb0267\rigel_core
-     5709     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
-      545     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
-      539     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+     1504     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
+       75       $paramod$64cc7245ad96378f2da153d95775ff0947222384\rigel_ram
+       10       $paramod$7bbd1b7d30f26fb4e3ea1bcd0e05c305fb1304ba\rigel_lutram
+      380     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
+       12       $paramod$1648fd1489ec2ecf66c926dc194259f6001c0614\rigel_ram
+       10       $paramod$79e9449337be20b41fecd9ea2b253040d6f568bd\rigel_lutram
+      238     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+      577       $paramod$b41ffc039a69ac7ebde9e0d2ce3d052cbcd93d81\rigel_lutram
       102     $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
       168     rigel_mdu
-     9794   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+     2253   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+       10     $paramod$914e5262909b980080b0229617035b8c7be78cc2\rigel_lutram
+      579     $paramod$aa5a7534558db17cb2de177e27a27759d95cd468\rigel_ram
      3208   $paramod$827426a873870a72757a6ffd9ab5050820d1925a\rigel_core
-     5709     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
-      545     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
-      539     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+     1504     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
+       75       $paramod$64cc7245ad96378f2da153d95775ff0947222384\rigel_ram
+       10       $paramod$7bbd1b7d30f26fb4e3ea1bcd0e05c305fb1304ba\rigel_lutram
+      380     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
+       12       $paramod$1648fd1489ec2ecf66c926dc194259f6001c0614\rigel_ram
+       10       $paramod$79e9449337be20b41fecd9ea2b253040d6f568bd\rigel_lutram
+      238     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+      577       $paramod$b41ffc039a69ac7ebde9e0d2ce3d052cbcd93d81\rigel_lutram
       102     $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
       168     rigel_mdu
-     9794   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+     2253   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+       10     $paramod$914e5262909b980080b0229617035b8c7be78cc2\rigel_lutram
+      579     $paramod$aa5a7534558db17cb2de177e27a27759d95cd468\rigel_ram
      3208   $paramod$b9c4df130aef5461d2d195a883f23ff5135b0f61\rigel_core
-     5709     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
-      545     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
-      539     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+     1504     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
+       75       $paramod$64cc7245ad96378f2da153d95775ff0947222384\rigel_ram
+       10       $paramod$7bbd1b7d30f26fb4e3ea1bcd0e05c305fb1304ba\rigel_lutram
+      380     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
+       12       $paramod$1648fd1489ec2ecf66c926dc194259f6001c0614\rigel_ram
+       10       $paramod$79e9449337be20b41fecd9ea2b253040d6f568bd\rigel_lutram
+      238     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+      577       $paramod$b41ffc039a69ac7ebde9e0d2ce3d052cbcd93d81\rigel_lutram
       102     $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
       168     rigel_mdu
-     9794   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+     2253   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+       10     $paramod$914e5262909b980080b0229617035b8c7be78cc2\rigel_lutram
+      579     $paramod$aa5a7534558db17cb2de177e27a27759d95cd468\rigel_ram
      3208   $paramod$9c54c139a2fa95f75d6cb10be0a87f925ef23225\rigel_core
-     5709     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
-      545     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
-      539     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+     1504     $paramod$2b4b0ec817e35ef5b70d5d72e7eb0181f355c904\rigel_l1d
+       75       $paramod$64cc7245ad96378f2da153d95775ff0947222384\rigel_ram
+       10       $paramod$7bbd1b7d30f26fb4e3ea1bcd0e05c305fb1304ba\rigel_lutram
+      380     $paramod$6a99ec35a04733e34e6e2b9283b17c31542dab88\rigel_l1i
+       12       $paramod$1648fd1489ec2ecf66c926dc194259f6001c0614\rigel_ram
+       10       $paramod$79e9449337be20b41fecd9ea2b253040d6f568bd\rigel_lutram
+      238     $paramod$f3f40643e288deacab5ee832c0e2eee62d6a4169\rigel_sb
+      577       $paramod$b41ffc039a69ac7ebde9e0d2ce3d052cbcd93d81\rigel_lutram
       102     $paramod\rigel_rr_arb\N=s32'00000000000000000000000000000110
       168     rigel_mdu
-     9794   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+     2253   $paramod$db11e9ad872c48eb8bf1113c0961be1974f1e1f7\rigel_l2
+       10     $paramod$914e5262909b980080b0229617035b8c7be78cc2\rigel_lutram
+      579     $paramod$aa5a7534558db17cb2de177e27a27759d95cd468\rigel_ram
 
         +----------Count including submodules.
         | 
-   539458 wires
- 1.86E+07 wire bits
-    18497 public wires
-   876514 public wire bits
-     4668 ports
-   355656 port bits
+   474029 wires
+ 5.69E+07 wire bits
+    44051 public wires
+  1944876 public wire bits
+    29198 ports
+  1125578 port bits
         - memories
         - memory bits
         - processes
-   523223 cells
-    18291   $add
-     2161   $and
-     5339   $dff
-    41521   $eq
+   440176 cells
+     8859   $add
+     2249   $and
+     7555   $dff
+    23273   $eq
       537   $ge
        16   $gt
-    11558   $logic_and
-     5730   $logic_not
-     1640   $logic_or
+    16655   $logic_and
+     7178   $logic_not
+     2336   $logic_or
       408   $lt
-      729   $mem_v2
-    16696   $mul
-   406417   $mux
+     3545   $mem_v2
+     7072   $mul
+   349385   $mux
       256   $ne
      1682   $neg
      1472   $not
-     1312   $or
-     1769   $pmux
-     1376   $reduce_bool
+     1400   $or
+     1305   $pmux
+      608   $reduce_bool
        82   $reduce_or
      1682   $shift
-     1524   $shiftx
+     1596   $shiftx
       240   $shl
       144   $shr
        48   $sshr

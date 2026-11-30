@@ -43,6 +43,7 @@ module rigel_soc #(
     // simulation / debug outputs
     output wire                 con_valid,
     output wire [7:0]           con_data,
+    input  wire                 con_ready,
     output wire                 exit_valid,
     output wire [63:0]          exit_code,
     output wire                 sig_valid,
@@ -188,7 +189,7 @@ module rigel_soc #(
         .req_core(io_req_core), .req_tid(io_req_tid),
         .resp_valid(io_resp_valid), .resp_core(io_resp_core), .resp_data(io_resp_data),
         .msip(msip), .mtip(mtip), .mtime(mtime),
-        .con_valid(con_valid), .con_data(con_data),
+        .con_valid(con_valid), .con_data(con_data), .con_ready(con_ready),
         .exit_valid(exit_valid), .exit_code(exit_code),
         .sig_valid(sig_valid), .sig_data(sig_data)
     );

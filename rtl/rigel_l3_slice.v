@@ -1,7 +1,10 @@
 // ============================================================================
 // rigel_l3_slice: one slice of the shared last-level cache (L3).
 //
-// * Write-back, write-allocate, set associative; FIFO replacement.
+// * Write-back, write-allocate, set associative; round-robin replacement.
+// * Storage is two RAMs per way (rigel_ram): a 512-bit data RAM and a tag RAM
+//   holding {valid, dirty, tag}. Both are single-read single-write, so they
+//   map onto SRAM macros (ASIC) or block RAM (FPGA) at any size.
 // * The L3 is the point of coherence: every store and atomic is committed
 //   here, and each committed write is broadcast as an invalidation.
 // * Atomics (AMO*, LR, SC) execute next to the data ("far atomics").
@@ -52,27 +55,20 @@ module rigel_l3_slice #(
     output reg  [63:0]   stat_hit,
     output reg  [63:0]   stat_miss
 );
-    `include "rigel_funcs.vh"
-
     localparam SLB   = (NSLICE > 1) ? $clog2(NSLICE) : 0;
     localparam SET_W = $clog2(SETS);
     localparam TAG_W = 34 - SLB - SET_W;
+    localparam TW    = TAG_W + 2;                 // {valid, dirty, tag}
     localparam WAY_W = (WAYS > 1) ? $clog2(WAYS) : 1;
-    localparam N     = SETS * WAYS;
-    localparam NH    = 1 << (CW + 1);                 // reservation slots
+    localparam NH    = 1 << (CW + 1);             // reservation slots
     localparam [33:0] SL_MASK = (34'd1 << SLB) - 34'd1;
 
     localparam S_IDLE = 3'd0, S_CMP = 3'd1, S_DRD = 3'd2, S_WB = 3'd3,
                S_FREQ = 3'd4, S_FWAIT = 3'd5, S_OP = 3'd6;
 
-    reg              v   [0:N-1];
-    reg              dty [0:N-1];
-    reg [TAG_W-1:0]  tg  [0:N-1];
-    reg [511:0]      dat [0:N-1];
-    reg [WAY_W-1:0]  rr  [0:SETS-1];
-
     reg              res_v    [0:NH-1];
     reg [33:0]       res_line [0:NH-1];
+    reg [WAY_W-1:0]  rr;                          // round-robin victim pointer
 
     reg [2:0]    st;
     reg [2:0]    q_type;
@@ -101,43 +97,14 @@ module rigel_l3_slice #(
     // reset sweep: clears one set per cycle (SETS is a power of 2). For the
     // 768 MiB product configuration this takes 131072 cycles (~19 us).
     reg [SET_W:0] sweep;
-    wire          ready = sweep[SET_W];
+    wire          ready  = sweep[SET_W];
+    wire          accept = (st == S_IDLE) && req_valid && ready;
 
     assign req_ready     = (st == S_IDLE) && ready;
     assign mem_req_valid = (st == S_WB) || (st == S_FREQ);
     assign mem_req_we    = (st == S_WB);
     assign mem_req_line  = (st == S_WB) ? wb_line : q_line;
     assign mem_req_wdata = rd_line;
-
-    // ------------------------------------------------------------------
-    // tag snapshot at acceptance
-    // ------------------------------------------------------------------
-    reg              s_v  [0:WAYS-1];
-    reg              s_d  [0:WAYS-1];
-    reg [TAG_W-1:0]  s_tg [0:WAYS-1];
-
-    always @(posedge clk) begin : snap
-        integer w;
-        if ((st == S_IDLE) && req_valid && ready)
-            for (w = 0; w < WAYS; w = w + 1) begin
-                s_v[w]  <= v[in_set*WAYS + w];
-                s_d[w]  <= dty[in_set*WAYS + w];
-                s_tg[w] <= tg[in_set*WAYS + w];
-            end
-    end
-
-    reg             c_hit, c_inv_found;
-    reg [WAY_W-1:0] c_hway, c_inv_way;
-    always @(*) begin : cmpb
-        integer w;
-        c_hit = 1'b0; c_hway = {WAY_W{1'b0}};
-        c_inv_found = 1'b0; c_inv_way = {WAY_W{1'b0}};
-        for (w = 0; w < WAYS; w = w + 1) begin
-            if (!c_hit && s_v[w] && (s_tg[w] == q_tag)) begin c_hit = 1'b1; c_hway = w; end
-            if (!c_inv_found && !s_v[w]) begin c_inv_found = 1'b1; c_inv_way = w; end
-        end
-    end
-    wire [WAY_W-1:0] c_victim = c_inv_found ? c_inv_way : rr[q_set];
 
     // ------------------------------------------------------------------
     // operation datapath (valid in S_OP)
@@ -192,6 +159,57 @@ module rigel_l3_slice #(
     wire [63:0] amo_ret = is_sc ? {63'd0, !sc_ok} : old_v;
 
     // ------------------------------------------------------------------
+    // tag and data RAMs, one pair per way
+    // ------------------------------------------------------------------
+    wire op_wr = (st == S_OP) && (inst_q || does_wr);
+    wire [WAYS*TW-1:0]  tag_q;
+    wire [WAYS*512-1:0] dat_q;
+
+    genvar gw;
+    generate
+        for (gw = 0; gw < WAYS; gw = gw + 1) begin : g_way
+            rigel_ram #(.DEPTH(SETS), .WIDTH(TW), .NBE(1)) u_tag (
+                .clk   (clk),
+                .re    (accept),
+                .raddr (in_set),
+                .rdata (tag_q[gw*TW +: TW]),
+                .we    (!ready || (op_wr && (way_q == gw))),
+                .waddr (ready ? q_set : sweep[SET_W-1:0]),
+                .wdata (ready ? {1'b1, does_wr | (hit_q & dirty_q), q_tag} : {TW{1'b0}}),
+                .wbe   (1'b1)
+            );
+            rigel_ram #(.DEPTH(SETS), .WIDTH(512), .NBE(1)) u_dat (
+                .clk   (clk),
+                .re    (st == S_CMP),
+                .raddr (q_set),
+                .rdata (dat_q[gw*512 +: 512]),
+                .we    (op_wr && (way_q == gw)),
+                .waddr (q_set),
+                .wdata (new_line),
+                .wbe   (1'b1)
+            );
+        end
+    endgenerate
+
+    // tag snapshot decode (tag_q holds the set read at acceptance)
+    reg             c_hit, c_inv_found;
+    reg [WAY_W-1:0] c_hway, c_inv_way;
+    always @(*) begin : cmpb
+        integer w;
+        reg [TW-1:0] t;
+        c_hit = 1'b0; c_hway = {WAY_W{1'b0}};
+        c_inv_found = 1'b0; c_inv_way = {WAY_W{1'b0}};
+        for (w = 0; w < WAYS; w = w + 1) begin
+            t = tag_q[w*TW +: TW];
+            if (!c_hit && t[TW-1] && (t[TAG_W-1:0] == q_tag)) begin c_hit = 1'b1; c_hway = w; end
+            if (!c_inv_found && !t[TW-1]) begin c_inv_found = 1'b1; c_inv_way = w; end
+        end
+    end
+    wire [WAY_W-1:0] c_victim = c_inv_found ? c_inv_way : rr;
+    wire [TW-1:0]    vic_t    = tag_q[c_victim*TW +: TW];
+    wire [TW-1:0]    hit_t    = tag_q[c_hway*TW +: TW];
+
+    // ------------------------------------------------------------------
     // controller
     // ------------------------------------------------------------------
     always @(posedge clk) begin : fsm
@@ -201,17 +219,13 @@ module rigel_l3_slice #(
         if (rst) begin
             st        <= S_IDLE;
             inst_q    <= 1'b0;
+            rr        <= {WAY_W{1'b0}};
             stat_hit  <= 64'd0;
             stat_miss <= 64'd0;
             sweep     <= {(SET_W+1){1'b0}};
             for (i = 0; i < NH; i = i + 1) res_v[i] <= 1'b0;
         end else if (!ready) begin
-            for (i = 0; i < WAYS; i = i + 1) begin
-                v[sweep[SET_W-1:0]*WAYS + i]   <= 1'b0;
-                dty[sweep[SET_W-1:0]*WAYS + i] <= 1'b0;
-            end
-            rr[sweep[SET_W-1:0]] <= {WAY_W{1'b0}};
-            sweep <= sweep + 1'b1;
+            sweep <= sweep + 1'b1;                    // tag RAMs cleared above
         end else begin
             case (st)
                 S_IDLE: if (req_valid) begin
@@ -222,22 +236,20 @@ module rigel_l3_slice #(
                 end
                 S_CMP: begin
                     if (c_hit) begin
-                        hit_q   <= 1'b1;
-                        way_q   <= c_hway;
-                        dirty_q <= s_d[c_hway];
-                        rd_line <= dat[q_set*WAYS + c_hway];
+                        hit_q    <= 1'b1;
+                        way_q    <= c_hway;
+                        dirty_q  <= hit_t[TW-2];
                         stat_hit <= stat_hit + 64'd1;
-                        st      <= S_DRD;
+                        st       <= S_DRD;
                     end else begin
-                        hit_q   <= 1'b0;
-                        way_q   <= c_victim;
-                        dirty_q <= 1'b0;
+                        hit_q     <= 1'b0;
+                        way_q     <= c_victim;
+                        dirty_q   <= 1'b0;
                         stat_miss <= stat_miss + 64'd1;
                         if (!c_inv_found)
-                            rr[q_set] <= (rr[q_set] == WAYS-1) ? {WAY_W{1'b0}} : rr[q_set] + 1'b1;
-                        if (s_v[c_victim] && s_d[c_victim]) begin
-                            rd_line <= dat[q_set*WAYS + c_victim];
-                            wb_line <= (({{(34-TAG_W){1'b0}}, s_tg[c_victim]} << (SET_W + SLB)) |
+                            rr <= (rr == WAYS-1) ? {WAY_W{1'b0}} : rr + 1'b1;
+                        if (vic_t[TW-1] && vic_t[TW-2]) begin
+                            wb_line <= (({{(34-TAG_W){1'b0}}, vic_t[TAG_W-1:0]} << (SET_W + SLB)) |
                                         ({{(34-SET_W){1'b0}}, q_set} << SLB) |
                                         (q_line & SL_MASK));
                             st <= S_DRD;
@@ -246,7 +258,10 @@ module rigel_l3_slice #(
                         end
                     end
                 end
-                S_DRD: st <= hit_q ? S_OP : S_WB;
+                S_DRD: begin
+                    rd_line <= dat_q[way_q*512 +: 512];
+                    st      <= hit_q ? S_OP : S_WB;
+                end
                 S_WB:  if (mem_req_ready) st <= S_FREQ;
                 S_FREQ: if (mem_req_ready) st <= S_FWAIT;
                 S_FWAIT: if (mem_resp_valid) begin
@@ -255,14 +270,7 @@ module rigel_l3_slice #(
                     st      <= S_OP;
                 end
                 S_OP: begin
-                    // write the (possibly modified) line back into the array
-                    if (inst_q || does_wr) begin
-                        v[q_set*WAYS + way_q]   <= 1'b1;
-                        tg[q_set*WAYS + way_q]  <= q_tag;
-                        dat[q_set*WAYS + way_q] <= new_line;
-                        dty[q_set*WAYS + way_q] <= does_wr | (hit_q & dirty_q);
-                    end
-                    // reservations
+                    // the tag/data RAM writes happen in g_way (op_wr)
                     if (does_wr)
                         for (h = 0; h < NH; h = h + 1)
                             if (res_v[h] && (res_line[h] == q_line)) res_v[h] <= 1'b0;
@@ -271,11 +279,9 @@ module rigel_l3_slice #(
                         res_line[q_hart] <= q_line;
                     end
                     if (is_sc) res_v[q_hart] <= 1'b0;
-                    // response
                     resp_valid <= 1'b1;
                     resp_core  <= q_core;
                     resp_data  <= (q_type == `RQ_AMO) ? {448'd0, amo_ret} : rd_line;
-                    // invalidate other copies
                     if (does_wr) begin
                         inv_valid <= 1'b1;
                         inv_line  <= q_line;

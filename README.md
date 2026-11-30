@@ -106,14 +106,26 @@ multiply/divide unit and this kernel multiplies every iteration.
 **Synthesis** (Yosys, [synth/](synth/)):
 
 * One core tile (core + 2 threads + L1I + L1D + store buffers + MUL/DIV + L2)
-  synthesizes to **89,766 generic logic gates and about 3,700 flip-flops**,
-  plus 28 memory arrays (caches, register file, store buffers)
+  synthesizes to **79,838 generic logic gates and about 3,600 flip-flops**,
+  plus 79 RAM blocks (cache banks, tags, register file, store buffers)
   ([result](synth/results/tile_generic_stat.txt)). The 64x64-bit multiplier
   is a large share of the gates.
 * The **full product configuration** (24 cores, 64 KiB + 64 KiB L1, 2 MiB L2
   per core, 8 x 96 MiB L3) elaborates in Yosys. The generated memories are
   exactly 96.00 MiB of data per L3 slice, 2.00 MiB per L2 and 64 KiB per L1,
   which is 819 MiB of cache.
+
+**FPGA (Rigel-1.1)** ([docs/FPGA.md](docs/FPGA.md)):
+
+* Every cache array is now built from RAM primitives that FPGA tools map to
+  block RAM and LUT RAM (and ASIC flows to SRAM macros), with identical
+  behaviour: the full test suite and the 24-core run still pass.
+* The board build (`fpga/`, 1 core / 2 threads, 128 KiB of block-RAM memory,
+  UART console, LEDs) runs `hello`, `atomics` and `mandel` in simulation over
+  its UART.
+* Yosys maps it onto a Lattice ECP5 in **54,449 LUTs, 135 block RAMs and 16
+  multipliers: about 65% of an ECP5-85F** (the ULX3S board). Place-and-route
+  and real hardware are not tested yet.
 
 ## Repository layout
 
@@ -130,9 +142,13 @@ rtl/          the processor (Verilog)
   rigel_l3_slice.v  shared L3 slice, atomics, LR/SC reservations
   rigel_mem_arb.v   L3 -> memory arbiter
   rigel_io.v        CLINT timer/IPIs, console, chip info
+  rigel_ram.v       RAM primitive behind cache data (block RAM / SRAM)
+  rigel_lutram.v    multi-read-port RAM for tags and store buffers (LUT RAM)
   rigel_soc.v       the whole chip
+fpga/              Rigel-1.1 FPGA build: board top level, UART, ULX3S pins
 tb/tb_rigel.v      test bench (DRAM model, console, exit codes, stats)
-sw/common/         startup code, linker script, runtime (printf, locks, barrier)
+tb/tb_fpga.v       test bench for the FPGA build (UART receiver, LEDs)
+sw/common/         startup code, linker scripts, runtime (printf, locks, barrier)
 sw/tests/          test and demo programs in C
 tools/rigel.py     build / simulate / test driver
 tools/rigel_iss.py golden reference model (instruction-set simulator)
@@ -159,6 +175,8 @@ python tools/rigel.py sim mandel --cores 8       # 16 threads render a Mandelbro
 python tools/rigel.py sim hello                  # the full chip: 24 cores, 48 threads
 python tools/rigel.py test --cores 2             # directed test suite
 python tools/rigel.py random 20                  # RTL vs golden model, 20 random programs
+python tools/rigel.py fpga-sim hello             # the FPGA board build, console over UART
+python tools/rigel.py fpga-synth hello           # map the FPGA build onto a Lattice ECP5
 yowasp-yosys synth/tile_generic.ys               # synthesize one core tile
 yowasp-yosys synth/product_check.ys              # elaborate the 819 MiB product chip
 ```
@@ -211,6 +229,7 @@ Full details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 | Generation | Status | Highlights |
 |---|---|---|
 | **Rigel-1** | this repository | 24C/48T, RV64IMA, in-order, 819 MiB cache configuration |
+| **Rigel-1.1** | this repository | FPGA-ready caches; board build with UART console, 1 core / 2 threads fits a Lattice ECP5-85F (ULX3S) ([FPGA.md](docs/FPGA.md)) |
 | Rigel-2 | planned | RV64GC + MMU (boots Linux), write-back MESI caches, dual-issue, deeper pipeline toward 5-6 GHz, FPGA build |
 | Rigel-3 | planned | out-of-order cores, vector unit, chiplet package, 7 GHz turbo target |
 

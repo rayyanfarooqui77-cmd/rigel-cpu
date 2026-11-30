@@ -40,6 +40,7 @@ module rigel_io #(
     output reg  [63:0]       mtime,
     output reg               con_valid,
     output reg  [7:0]        con_data,
+    input  wire              con_ready,      // console can take a byte (UART FIFO)
     output reg               exit_valid,
     output reg  [63:0]       exit_code,
     output reg               sig_valid,
@@ -52,7 +53,8 @@ module rigel_io #(
     reg [NH-1:0] msip_r;
     reg [63:0]   mtcmp [0:NH-1];
 
-    assign req_ready = 1'b1;
+    // IO requests wait while the console cannot take another byte
+    assign req_ready = con_ready;
     assign msip      = msip_r;
 
     genvar g;
@@ -113,7 +115,7 @@ module rigel_io #(
             for (h = 0; h < NH; h = h + 1) mtcmp[h] <= {64{1'b1}};
         end else begin
             mtime <= mtime + 64'd1;
-            if (req_valid) begin
+            if (req_valid && req_ready) begin
                 resp_valid <= 1'b1;
                 resp_core  <= req_core;
                 resp_data  <= rdata;

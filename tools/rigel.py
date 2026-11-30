@@ -54,7 +54,7 @@ def cc_cmd():
     return [sys.executable, "-m", "ziglang", "cc"] + CFLAGS
 
 
-def build_sw(test, out_dir=None):
+def build_sw(test, out_dir=None, linker="link.ld"):
     """Compile a test program; return (elf, hex) paths."""
     out_dir = out_dir or os.path.join(BUILD, "sw")
     os.makedirs(out_dir, exist_ok=True)
@@ -79,7 +79,7 @@ def build_sw(test, out_dir=None):
     if (os.path.exists(elf) and os.path.exists(hexf) and
             os.path.getmtime(hexf) >= os.path.getmtime(elf) >= max(os.path.getmtime(d) for d in deps)):
         return elf, hexf                               # up to date
-    cmd = cc_cmd() + ["-I" + common, "-Wl,-T," + os.path.join(common, "link.ld"),
+    cmd = cc_cmd() + ["-I" + common, "-Wl,-T," + os.path.join(common, linker),
                       "-o", elf] + srcs
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode != 0:
@@ -240,6 +240,78 @@ def cmd_test(a):
     sys.exit(1 if bad else 0)
 
 
+FPGA = os.path.join(ROOT, "fpga")
+
+
+def fpga_program(test):
+    out = os.path.join(BUILD, "fpga")
+    return build_sw(test, out, "link_fpga.ld")
+
+
+def cmd_fpga_sim(a):
+    """Simulate the FPGA build (board top level + UART) running a program."""
+    _elf, hexf = fpga_program(a.test)
+    out = os.path.join(BUILD, "fpga")
+    vvp = os.path.join(out, f"tb_fpga_{a.test}_c{a.cores}.vvp")
+    srcs = [os.path.join(ROOT, "tb", "tb_fpga.v"), os.path.join(FPGA, "rigel_fpga_top.v"),
+            os.path.join(FPGA, "rigel_uart_tx.v")] + sorted(
+        os.path.join(RTL, f) for f in os.listdir(RTL) if f.endswith(".v"))
+    hexarg = hexf.replace("\\", "/")
+    cmd = [IVERILOG, "-g2005", "-Wall", "-Wno-timescale", "-Wno-sensitivity-entire-array",
+           "-I", RTL, f'-DHEXFILE="{hexarg}"', f"-DFPGA_NCORE={a.cores}", "-o", vvp] + srcs
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode != 0 or r.stderr.strip():
+        sys.stderr.write(r.stdout + r.stderr)
+        if r.returncode != 0:
+            raise SystemExit("FPGA testbench compile failed")
+    t0 = time.time()
+    r = subprocess.run([VVP, "-n", vvp, f"+max_cycles={a.max_cycles}"], capture_output=True, text=True)
+    sys.stdout.write("\n".join(ln for ln in r.stdout.splitlines() if "$finish" not in ln) + "\n")
+    print(f"[simulated in {time.time() - t0:.1f} s]")
+    sys.exit(0 if "RESULT          : PASS" in r.stdout else 1)
+
+
+def cmd_fpga_synth(a):
+    """Synthesize the FPGA build with Yosys for a Lattice ECP5 (default) or a
+    Xilinx 7-series (--target xc7)."""
+    _elf, hexf = fpga_program(a.test)
+    out = os.path.join(BUILD, "fpga")
+    rtl = " ".join("rtl/" + f for f in sorted(os.listdir(RTL)) if f.endswith(".v"))
+    # the FPGA top loads build/fpga/program.hex into block RAM
+    shutil.copyfile(hexf, os.path.join(out, "program.hex"))
+    tgt = a.target
+    script = os.path.join(out, f"synth_{tgt}.ys")
+    with open(script, "w") as f:
+        f.write(f"read_verilog -DSYNTHESIS -I rtl {rtl} fpga/rigel_uart_tx.v fpga/rigel_fpga_top.v\n")
+        f.write(f"hierarchy -check -top rigel_fpga_top -chparam NCORE {a.cores}\n")
+        if tgt == "ecp5":
+            f.write("synth_ecp5 -top rigel_fpga_top -json build/fpga/rigel_fpga.json\n")
+        else:
+            f.write("synth_xilinx -family xc7 -top rigel_fpga_top -edif build/fpga/rigel_fpga_xc7.edif\n")
+        f.write(f"tee -o build/fpga/synth_{tgt}_stat.txt stat\n")
+    yosys = shutil.which("yowasp-yosys") or shutil.which("yosys")
+    if not yosys:
+        raise SystemExit("yosys not found (pip install yowasp-yosys)")
+    t0 = time.time()
+    # relative paths: the WebAssembly build of Yosys only sees the working directory
+    r = subprocess.run([yosys, "-q", "-l", f"build/fpga/synth_{tgt}.log", f"build/fpga/synth_{tgt}.ys"],
+                       cwd=ROOT, capture_output=True, text=True)
+    if r.returncode != 0:
+        sys.stderr.write(r.stdout[-3000:] + r.stderr[-3000:])
+        raise SystemExit("synthesis failed")
+    print(f"[synthesized in {time.time() - t0:.0f} s]")
+    keep = ("cells", "LUT4", "TRELLIS_FF", "DP16KD", "TRELLIS_DPR16X4", "MULT18X18D", "CCU2C", "PFUMX",
+            "L6MUX21", "LUT1", "LUT2", "LUT3", "LUT5", "LUT6", "FDRE", "FDSE", "FDCE", "FDPE",
+            "RAMB36E1", "RAMB18E1", "RAM32M", "RAM64M", "RAM32X1D", "RAM64X1D", "DSP48E1",
+            "MUXF7", "MUXF8", "CARRY4")
+    with open(os.path.join(out, f"synth_{tgt}_stat.txt")) as f:
+        lines = f.read().splitlines()
+    start = max(i for i, ln in enumerate(lines) if ln.startswith("=== rigel_fpga_top"))
+    for ln in lines[start:]:
+        if ln.startswith("===") or any(ln.strip().endswith(k) for k in keep):
+            print(ln)
+
+
 def cmd_iss(a):
     import rigel_iss
     elf, _hexf = build_sw(a.test)
@@ -273,6 +345,11 @@ def main():
     p.add_argument("tests", nargs="*")
     p.add_argument("-v", "--verbose", action="store_true")
     p.set_defaults(fn=cmd_test)
+    p = sub.add_parser("fpga-sim"); p.add_argument("test"); common(p)
+    p.set_defaults(fn=cmd_fpga_sim, cores=1, max_cycles=2_000_000)
+    p = sub.add_parser("fpga-synth"); p.add_argument("test", nargs="?", default="hello"); common(p)
+    p.add_argument("--target", choices=["ecp5", "xc7"], default="ecp5")
+    p.set_defaults(fn=cmd_fpga_synth, cores=1)
     p = sub.add_parser("iss"); p.add_argument("test"); common(p)
     p.add_argument("--harts", type=int, default=1); p.set_defaults(fn=cmd_iss)
     a = ap.parse_args()
