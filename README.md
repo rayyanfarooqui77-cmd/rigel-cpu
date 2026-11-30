@@ -50,19 +50,44 @@ caches (4 KiB L1s, 16 KiB L2, 4 x 32 KiB L3) so that they run quickly.
 |---|---|---|---|
 | `isa` | 36 ALU / multiply / divide edge cases (overflow, divide by zero) | PASS | |
 | `traps` | all 14 exception types: cause, faulting address, return path, CSRs | PASS | |
-| `hello` | every thread prints, then all meet at a barrier | PASS | PASS ¹ |
-| `atomics` | AMO add/or/xor/min/max, LR/SC loops and a spinlock, all threads at once | PASS | pending ² |
-| `coherence` | false sharing, a message ring through every thread, store-buffering litmus test | PASS | pending ² |
+| `hello` | every thread prints, then all meet at a barrier | PASS | PASS |
+| `atomics` | AMO add/or/xor/min/max, LR/SC loops and a spinlock, all threads at once | PASS | PASS (no lost updates) |
+| `coherence` | false sharing, a message ring through every thread, store-buffering litmus test | PASS | PASS |
 | `interrupts` | software interrupts wake sleeping threads; timer interrupt | PASS | PASS (47 IPIs in 7,563 cycles) |
-| `primes` | parallel sieve: pi(30000) = 3245 | pending ² | |
+| `primes` | parallel sieve: pi(30000) = 3245 | PASS | |
 | `matmul` | 32x32 matrix multiply; checksum equals the golden model's | PASS | |
-| `mandel` | Mandelbrot render; image checksum equals the golden model's | PASS | pending ² |
+| `mandel` | Mandelbrot render; image checksum equals the golden model's | PASS | PASS (same image) |
 | `bench` | throughput: 1 thread, 2 threads on one core, all threads | PASS | PASS (21x throughput) |
 
-¹ On the revision just before the line-wide store buffer: all 48 threads
-printed and met at the barrier in 87,384 cycles (chip IPC 4.07).
-² Full-chip simulations take hours in Icarus Verilog; results are added as
-they finish. The golden model already passes `primes` with the same program.
+On the full chip the whole machine reaches up to **9.1 instructions per
+cycle** (`coherence`), 7.7 on `mandel` and 5.1 on `hello`.
+
+Here is the Mandelbrot set drawn by all 48 threads of the simulated chip
+(`python tools/rigel.py sim mandel`); its checksum is identical to the
+golden model's:
+
+```
+                      .......:-+@....
+                   .........::%*:.....
+                  .........:-@@@+.......
+                .......:::::-@@@-::......
+              ........:%@=@@@@@@@@@=-%+..
+           ..........:-+@@@@@@@@@@@@@@:...
+       .....-.......:-@@@@@@@@@@@@@@@@-:..
+   .........:@=-@%::-@@@@@@@@@@@@@@@@@*:...
+  .........:-*@@@@@*=@@@@@@@@@@@@@@@@@@@...
+ ........:==*@@@@@@@@@@@@@@@@@@@@@@@@@*....
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-.....
+ ........:==*@@@@@@@@@@@@@@@@@@@@@@@@@*....
+  .........:-*@@@@@*=@@@@@@@@@@@@@@@@@@@...
+   .........:@=-@%::-@@@@@@@@@@@@@@@@@*:...
+       .....-.......:-@@@@@@@@@@@@@@@@-:..
+           ..........:-+@@@@@@@@@@@@@@:...
+              ........:%@=@@@@@@@@@=-%+..
+                .......:::::-@@@-::......
+                  .........:-@@@+.......
+                   .........::%*:.....
+```
 
 **Performance** (`bench`: every thread runs the same kernel; cycles until
 all of them are done):
